@@ -11,9 +11,13 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
-    "types": "turbo run types"
+    "types": "turbo run types",
+    "postinstall": "lefthook install"
   },
   "devDependencies": {
+    "@commitlint/cli": "^20.0.0",
+    "@commitlint/config-conventional": "^20.0.0",
+    "lefthook": "^1.13.4",
     "turbo": "^2.5.8"
   },
   "peerDependencies": {

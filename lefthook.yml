@@ -1,0 +1,14 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: lint
+      run: 'bun lint'
+      stage_fixed: true
+    - name: types
+      run: 'bun types'
+      stage_fixed: true
+
+commit-msg:
+  commands:
+    "lint commit message":
+      run: bun run commitlint --edit {1}
