@@ -1,0 +1,18 @@
+{
+  "name": "backend",
+  "scripts": {
+    "dev": "bun run --hot src/serve.ts",
+    "build": "bun build src/serve.ts --outdir=dist --minify",
+    "lint": "eslint --cache --concurrency=auto --fix .",
+    "start": "bun run dist/serve.js",
+    "types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^4.9.9"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@wiyora/eslint-config": "workspace:*",
+    "@wiyora/typescript-config": "workspace:*"
+  }
+}

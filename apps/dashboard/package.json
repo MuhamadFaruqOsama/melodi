@@ -5,9 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "vite --clearScreen false",
-    "build": "tsc -b && vite build --mode production",
+    "build": "vite build --mode production",
     "lint": "eslint --cache --concurrency=auto --fix .",
-    "preview": "vite preview",
+    "start": "vite preview",
     "types": "tsc --noEmit"
   },
   "dependencies": {

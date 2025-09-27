@@ -1,0 +1,12 @@
+{
+  "extends": "@wiyora/typescript-config/api.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "rootDir": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "outDir": "./dist"
+  },
+  "include": ["src", "eslint.config.ts"]
+}
