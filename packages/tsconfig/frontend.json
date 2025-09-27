@@ -1,0 +1,7 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./vite.json" },
+    { "path": "./react.json" }
+  ]
+}

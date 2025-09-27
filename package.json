@@ -1,5 +1,5 @@
 {
-  "name": "wiyora-technology",
+  "name": "wiyora",
   "version": "0.0.1",
   "type": "module",
   "author": {
@@ -7,11 +7,16 @@
     "name": "Rizal Arfiyan",
     "url": "https://github.com/rizalarfiyan"
   },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint"
+  },
   "devDependencies": {
     "turbo": "^2.5.8"
   },
   "peerDependencies": {
-    "typescript": "^5.0.0"
+    "typescript": "^5.9.2"
   },
   "packageManager": "bun@1.2.22",
   "workspaces": [
