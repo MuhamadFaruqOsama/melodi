@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
+import App from './App'
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+createRoot(root).render(
   <App />
 )
