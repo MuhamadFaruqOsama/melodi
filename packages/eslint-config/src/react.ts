@@ -1,0 +1,38 @@
+import antfu from '@antfu/eslint-config'
+import turbo from 'eslint-plugin-turbo'
+import javascriptRules from './rules/javascript'
+
+export default antfu(
+  {
+    type: 'app',
+    react: {
+      // TODO: FIX later issue updated on 2025-09-26
+      overrides: {
+        'react/no-comment-textnodes': 'off',
+        'react/jsx-no-comment-textnodes': 'warn',
+        'react-hooks-extra/no-unnecessary-use-prefix': 'off',
+        'react/no-unnecessary-use-prefix': 'warn',
+        'react-hooks-extra/prefer-use-state-lazy-initialization': 'off',
+        'react/prefer-use-state-lazy-initialization': 'warn',
+      },
+    },
+    typescript: {
+      tsconfigPath: './tsconfig.json',
+    },
+    formatters: {
+      css: true,
+      html: true,
+    },
+    unicorn: true,
+    javascript: {
+      overrides: javascriptRules,
+    },
+    stylistic: {
+      indent: 2,
+      quotes: 'single',
+      semi: false,
+      jsx: true,
+    },
+  },
+  turbo.configs['flat/recommended'],
+)

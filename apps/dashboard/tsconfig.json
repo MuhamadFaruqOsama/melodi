@@ -1,12 +1,12 @@
 {
   "extends": "@wiyora/typescript-config/react.json",
   "compilerOptions": {
-    "outDir": "./dist",
-    "rootDir": ".",
     "baseUrl": ".",
+    "rootDir": ".",
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "outDir": "./dist"
   },
   "include": ["src", "eslint.config.ts", "vite.config.ts"]
 }

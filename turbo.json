@@ -1,13 +1,20 @@
 {
   "$schema": "https://turborepo.com/schema.json",
+  "globalEnv": ["MODE"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**"]
     },
-    "lint": {},
-    "types": {},
+    "lint": {
+      "cache": false,
+      "persistent": true
+    },
+    "types": {
+      "cache": false,
+      "persistent": true
+    },
     "dev": {
       "cache": false,
       "persistent": true

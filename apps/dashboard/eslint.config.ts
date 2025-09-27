@@ -1,3 +1,3 @@
-import eslintConfig from '@wiyora/eslint-config'
+import eslintConfig from '@wiyora/eslint-config/react'
 
-export default [...eslintConfig]
+export default eslintConfig
