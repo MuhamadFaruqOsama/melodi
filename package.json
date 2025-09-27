@@ -1,0 +1,21 @@
+{
+  "name": "wiyora-technology",
+  "version": "0.0.1",
+  "type": "module",
+  "author": {
+    "email": "rizal.arfiyan.23@gmail.com",
+    "name": "Rizal Arfiyan",
+    "url": "https://github.com/rizalarfiyan"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.8"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "packageManager": "bun@1.2.22",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
