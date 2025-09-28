@@ -19,6 +19,7 @@
   "devDependencies": {
     "@types/bun": "latest",
     "@wiyora/eslint-config": "workspace:*",
-    "@wiyora/typescript-config": "workspace:*"
+    "@wiyora/typescript-config": "workspace:*",
+    "pino-pretty": "^13.1.1"
   }
 }

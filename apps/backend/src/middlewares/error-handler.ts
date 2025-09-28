@@ -2,8 +2,8 @@ import type { ErrorHandler } from 'hono'
 import type { StatusCode } from 'hono/utils/http-status'
 import httpStatus from 'http-status'
 import { ZodError } from 'zod'
+import { IS_PRODUCTION } from '@/constants/app'
 import { ERROR_MESSAGES } from '@/constants/error'
-import config from '@/libs/config'
 import { ApiError } from '@/utils/api-error'
 import { response } from '@/utils/response'
 import { formatZodError } from '@/utils/zod'
@@ -41,11 +41,9 @@ export function errorConverter(err: unknown): ApiError {
   return new ApiError(statusCode, message, false)
 }
 
-export const errorHandler: ErrorHandler = async (err, c) => {
-  const env = config().NODE_ENV
-
+const errorHandler: ErrorHandler = async (err, c) => {
   const error = errorConverter(err)
-  if (env === 'production' && !error.isOperational) {
+  if (IS_PRODUCTION && !error.isOperational) {
     error.statusCode = httpStatus.INTERNAL_SERVER_ERROR
     error.message = httpStatus[httpStatus.INTERNAL_SERVER_ERROR].toString()
   }
@@ -56,7 +54,9 @@ export const errorHandler: ErrorHandler = async (err, c) => {
     message: error.message,
     data: error?.data ?? null,
     other: {
-      ...(env === 'development' && { stack: err.stack }),
+      ...(!IS_PRODUCTION && { stack: err.stack }),
     },
   })
 }
+
+export default errorHandler

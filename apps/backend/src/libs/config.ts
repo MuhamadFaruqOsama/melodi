@@ -4,7 +4,6 @@ import { getFirstZodErrorMessage } from '@/utils/zod'
 import logger from './logger'
 
 const envVarsSchema = z.object({
-  NODE_ENV: z.union([z.literal('production'), z.literal('development')]).default('development'),
   PORT: z.coerce.number().default(3000),
 })
 

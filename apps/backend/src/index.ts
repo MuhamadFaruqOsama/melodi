@@ -2,8 +2,10 @@ import process from 'node:process'
 import { compress } from '@hono/bun-compress'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
-import { showRoutes } from 'hono/dev'
+import { inspectRoutes } from 'hono/dev'
 import { trimTrailingSlash } from 'hono/trailing-slash'
+import logging from '@/middlewares/logging'
+import { IS_PRODUCTION } from './constants/app'
 import config, { initConfig } from './libs/config'
 import logger from './libs/logger'
 import version, { initVersion } from './libs/version'
@@ -18,6 +20,7 @@ logger.info(`Backend version: ${version()}`)
 logger.info('Starting backend server...')
 const app = new Hono()
 
+app.use(logging())
 app.use(cors())
 app.use(compress())
 app.use(trimTrailingSlash())
@@ -29,9 +32,12 @@ server.configure()
 
 const conf = config()
 
-if (conf.NODE_ENV !== 'production') {
-  console.log('Available routes:')
-  showRoutes(app)
+if (!IS_PRODUCTION) {
+  logger.info('Available routes:')
+  const routes = inspectRoutes(app).filter(({ isMiddleware }) => !isMiddleware)
+  for (const route of routes) {
+    logger.info(`- [${route.method}] ${route.path}`)
+  }
 }
 
 process.on('SIGTERM', () => {
@@ -44,7 +50,9 @@ process.on('SIGTERM', () => {
   process.exit(0)
 })
 
-export default {
+const serve = Bun.serve({
   port: conf.PORT,
   fetch: app.fetch,
-}
+})
+
+logger.info(`Started ${serve.development ? 'development' : 'production'} server on ${serve.url}`)

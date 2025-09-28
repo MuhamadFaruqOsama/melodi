@@ -1,7 +1,7 @@
 import type { Hono } from 'hono'
 import httpStatus from 'http-status'
 import version from './libs/version'
-import { errorHandler } from './middlewares/error-handler'
+import errorHandler from './middlewares/error-handler'
 import { ApiError } from './utils/api-error'
 import { response } from './utils/response'
 
