@@ -1,5 +1,6 @@
 import process from 'node:process'
 import { z } from 'zod'
+import { getFirstZodErrorMessage } from '@/utils/zod'
 import logger from './logger'
 
 const envVarsSchema = z.object({
@@ -14,8 +15,8 @@ let valConfig: EnvVarsSchemaType | undefined
 export function initConfig() {
   const parseConfig = envVarsSchema.safeParse(process.env)
   if (!parseConfig.success) {
-    // TODO: improve error logging
     logger.error('Invalid environment variables...')
+    logger.error(getFirstZodErrorMessage(parseConfig.error, true))
     logger.error('Exiting...')
     process.exit(0)
   }
