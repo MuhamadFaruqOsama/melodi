@@ -1,10 +1,12 @@
 {
-    "extends": "./base.json",
-    "compilerOptions": {
-        "tsBuildInfoFile": "./node_modules/.tmp/api.tsconfig.tsbuildinfo",
-        "strict": true,
-        "jsx": "react-jsx",
-        "jsxImportSource": "hono/jsx"
-    },
-    "include": ["src"]
+  "extends": "./base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/api.tsconfig.tsbuildinfo",
+    "strict": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx"
+  },
+  "include": [
+    "src"
+  ]
 }

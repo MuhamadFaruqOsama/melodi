@@ -5,10 +5,17 @@
     "target": "ESNext",
     "useDefineForClassFields": true,
     "module": "ESNext",
-    "lib": ["ESNext", "DOM"],
+    "lib": [
+      "ESNext",
+      "DOM"
+    ],
     "sourceMap": true,
     "resolveJsonModule": true
   },
-  "exclude": ["node_modules"],
-  "include": ["vite.config.ts"]
+  "exclude": [
+    "node_modules"
+  ],
+  "include": [
+    "vite.config.ts"
+  ]
 }

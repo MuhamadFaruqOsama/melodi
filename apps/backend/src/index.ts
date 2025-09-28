@@ -1,0 +1,46 @@
+import process from 'node:process'
+import { Hono } from 'hono'
+import { compress } from 'hono/compress'
+import { cors } from 'hono/cors'
+import { showRoutes } from 'hono/dev'
+import { trimTrailingSlash } from 'hono/trailing-slash'
+import config, { initConfig } from './lib/config'
+import logger from './lib/logger'
+import { Server } from './server'
+
+logger.info('Parsing environment variables...')
+initConfig()
+
+logger.info('Starting backend server...')
+const app = new Hono()
+
+app.use(cors())
+app.use(compress())
+app.use(trimTrailingSlash())
+
+// TODO: get connection
+
+const server = new Server(app)
+server.configure()
+
+const conf = config()
+
+if (conf.NODE_ENV !== 'production') {
+  console.log('Available routes:')
+  showRoutes(app)
+}
+
+process.on('SIGTERM', () => {
+  logger.info('SIGTERM signal received')
+  logger.info('Closing http server')
+
+  // TODO: Close server if applicable
+
+  logger.info('Exiting...')
+  process.exit(0)
+})
+
+export default {
+  port: conf.PORT,
+  fetch: app.fetch,
+}

@@ -1,14 +1,17 @@
 {
   "name": "backend",
   "scripts": {
-    "dev": "bun run --hot src/serve.ts",
-    "build": "bun build src/serve.ts --outdir=dist --minify",
+    "dev": "bun run --hot src/index.ts",
+    "build": "bun build src/index.ts --outdir=dist --minify",
     "lint": "eslint --cache --concurrency=auto --fix .",
-    "start": "bun run dist/serve.js",
+    "start": "bun run dist/index.js",
     "types": "tsc --noEmit"
   },
   "dependencies": {
-    "hono": "^4.9.9"
+    "hono": "^4.9.9",
+    "http-status": "^2.1.0",
+    "pino": "^9.11.0",
+    "zod": "^4.1.11"
   },
   "devDependencies": {
     "@types/bun": "latest",

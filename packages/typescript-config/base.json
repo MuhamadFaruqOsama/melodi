@@ -20,5 +20,10 @@
     "noEmit": true,
     "strictNullChecks": true
   },
-  "exclude": ["node_modules", ".turbo", "dist", "build"],
+  "exclude": [
+    "node_modules",
+    ".turbo",
+    "dist",
+    "build"
+  ],
 }
