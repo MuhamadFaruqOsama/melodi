@@ -7,6 +7,7 @@ import { trimTrailingSlash } from 'hono/trailing-slash'
 import logging from '@/middlewares/logging'
 import { IS_PRODUCTION } from './constants/app'
 import config, { initConfig } from './libs/config'
+import db, { initDB } from './libs/database'
 import logger from './libs/logger'
 import version, { initVersion } from './libs/version'
 import { Server } from './server'
@@ -16,6 +17,9 @@ logger.info('Parsing environment variables...')
 initConfig()
 initVersion()
 logger.info(`Backend version: ${version()}`)
+
+logger.info('Initializing database...')
+initDB()
 
 logger.info('Starting backend server...')
 const app = new Hono()
@@ -45,6 +49,10 @@ process.on('SIGTERM', () => {
   logger.info('Closing http server')
 
   // TODO: Close server if applicable
+
+  db().destroy().catch((err: unknown) => {
+    logger.error({ err }, 'Error destroying DB connection')
+  })
 
   logger.info('Exiting...')
   process.exit(0)

@@ -1,0 +1,58 @@
+import { Kysely, MysqlDialect } from 'kysely'
+import { createPool } from 'mysql2'
+import { IS_PRODUCTION } from '@/constants/app'
+import config from './config'
+import logger from './logger'
+
+interface Database {}
+
+let dbInstance: Kysely<Database> | undefined
+
+export function initDB() {
+  const conf = config()
+  const dialect = new MysqlDialect({
+    pool: createPool({
+      database: conf.DB_NAME,
+      host: conf.DB_HOST,
+      user: conf.DB_USER,
+      password: conf.DB_PASSWORD,
+      port: conf.DB_PORT,
+      connectionLimit: conf.DB_CONNECTION_LIMIT,
+      maxIdle: conf.DB_MAX_IDLE,
+      connectTimeout: conf.DB_CONNECT_TIMEOUT,
+      idleTimeout: conf.DB_IDLE_TIMEOUT,
+      timezone: conf.DB_TIMEZONE,
+    }),
+  })
+
+  dbInstance = new Kysely<Database>({
+    dialect,
+    log: (event) => {
+      const logData = {
+        durationMs: event.queryDurationMillis,
+        sql: event.query.sql,
+        params: event.query.parameters,
+      }
+
+      if (event.level === 'error') {
+        logger.error(logData, 'Query failed')
+      }
+
+      if (IS_PRODUCTION) {
+        return
+      }
+
+      logger.info(logData, 'Query executed')
+    },
+  })
+}
+
+export function database() {
+  if (!dbInstance) {
+    throw new Error('Database not initialized. Please call initDB() first.')
+  }
+
+  return dbInstance
+}
+
+export default database
