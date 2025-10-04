@@ -11,7 +11,6 @@ const envVarsSchema = z.object({
   DB_PASSWORD: z.string(),
   DB_PORT: z.coerce.number().default(3306),
   DB_CONNECTION_LIMIT: z.coerce.number().min(1, { message: 'DB_CONNECTION_LIMIT must be greater than 0' }).default(50),
-  DB_MAX_IDLE: z.coerce.number().min(0, { message: 'DB_MAX_IDLE must be 0 or greater' }).default(10),
   DB_CONNECT_TIMEOUT: z.coerce.number().min(0, { message: 'DB_CONNECT_TIMEOUT must be 0 or greater' }).default(10000),
   DB_IDLE_TIMEOUT: z.coerce.number().min(0, { message: 'DB_IDLE_TIMEOUT must be 0 or greater' }).default(60000),
   DB_TIMEZONE: z.string().default('Z'),
@@ -21,12 +20,14 @@ export type EnvVarsSchemaType = z.infer<typeof envVarsSchema>
 
 let valConfig: EnvVarsSchemaType | undefined
 
-export function initConfig() {
+export function initConfig(skipLogger = false) {
   const parseConfig = envVarsSchema.safeParse(process.env)
   if (!parseConfig.success) {
-    logger.error('Invalid environment variables...')
-    logger.error(getErrorPhrase(parseConfig.error, true))
-    logger.error('Exiting...')
+    if (!skipLogger) {
+      logger.error('Invalid environment variables...')
+      logger.error(getErrorPhrase(parseConfig.error, true))
+      logger.error('Exiting...')
+    }
     process.exit(0)
   }
 

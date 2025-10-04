@@ -8,7 +8,7 @@ interface Database {}
 
 let dbInstance: Kysely<Database> | undefined
 
-export function initDB() {
+export function initDB(skipLogger = false) {
   const conf = config()
   const dialect = new MysqlDialect({
     pool: createPool({
@@ -18,7 +18,6 @@ export function initDB() {
       password: conf.DB_PASSWORD,
       port: conf.DB_PORT,
       connectionLimit: conf.DB_CONNECTION_LIMIT,
-      maxIdle: conf.DB_MAX_IDLE,
       connectTimeout: conf.DB_CONNECT_TIMEOUT,
       idleTimeout: conf.DB_IDLE_TIMEOUT,
       timezone: conf.DB_TIMEZONE,
@@ -28,6 +27,10 @@ export function initDB() {
   dbInstance = new Kysely<Database>({
     dialect,
     log: (event) => {
+      if (skipLogger) {
+        return
+      }
+
       const logData = {
         durationMs: event.queryDurationMillis,
         sql: event.query.sql,
