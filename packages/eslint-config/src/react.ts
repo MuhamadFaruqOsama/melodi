@@ -6,7 +6,7 @@ export default antfu(
   {
     type: 'app',
     react: {
-      // TODO: FIX later issue updated on 2025-09-26
+      // FIX later issue updated on 2025-09-26
       overrides: {
         'react/no-comment-textnodes': 'off',
         'react/jsx-no-comment-textnodes': 'warn',

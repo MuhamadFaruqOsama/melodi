@@ -1,17 +1,9 @@
 {
   "name": "wiyora",
-  "type": "module",
   "author": {
     "email": "rizal.arfiyan.23@gmail.com",
     "name": "Rizal Arfiyan",
     "url": "https://github.com/rizalarfiyan"
-  },
-  "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "lint": "turbo run lint",
-    "types": "turbo run types",
-    "postinstall": "lefthook install"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.0.0",
@@ -23,6 +15,14 @@
     "typescript": "^5.9.2"
   },
   "packageManager": "bun@1.2.22",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "types": "turbo run types",
+    "postinstall": "lefthook install"
+  },
+  "type": "module",
   "workspaces": [
     "apps/*",
     "packages/*"

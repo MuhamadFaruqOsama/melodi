@@ -1,11 +1,6 @@
 import type { ZodError } from 'zod'
-import { ERROR_MESSAGES } from '@/constants/error'
 
-export function formatZodError(error: ZodError): Record<string, string> | null {
-  if (error.issues.length === 0) {
-    return null
-  }
-
+export function formatZodError(error: ZodError): Record<string, string> {
   const objError: Record<string, string> = {}
 
   for (const err of error.issues) {
@@ -22,14 +17,12 @@ export function formatZodError(error: ZodError): Record<string, string> | null {
   return objError
 }
 
-export function getFirstZodErrorMessage(error: ZodError, withKey = false): string {
-  if (error.issues.length === 0) {
-    return ERROR_MESSAGES.ZOD
+export function getErrorPhrase(error: ZodError, withKey = false): string {
+  const message = error.issues[0].message
+  if (!withKey) {
+    return message
   }
 
-  if (withKey) {
-    return `${error.issues[0].path.join('.')} => ${error.issues[0].message}`
-  }
-
-  return error.issues[0].message
+  const path = error.issues[0].path.toString()
+  return `${path}: ${message}`
 }

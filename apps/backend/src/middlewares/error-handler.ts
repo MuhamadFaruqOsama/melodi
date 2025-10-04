@@ -4,7 +4,7 @@ import httpStatus from 'http-status'
 import { ZodError } from 'zod'
 import { IS_PRODUCTION } from '@/constants/app'
 import { ERROR_MESSAGES } from '@/constants/error'
-import { ApiError } from '@/utils/api-error'
+import { ApiError } from '@/libs/error'
 import { response } from '@/utils/response'
 import { formatZodError } from '@/utils/zod'
 
