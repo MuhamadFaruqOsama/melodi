@@ -18,6 +18,12 @@ export default antfu(
     },
     typescript: {
       tsconfigPath: './tsconfig.json',
+      overrides: {
+        'ts/no-unsafe-argument': 'off',
+        'ts/no-unsafe-call': 'off',
+        'ts/no-unsafe-assignment': 'off',
+        'ts/strict-boolean-expressions': 'off',
+      },
     },
     formatters: {
       css: true,

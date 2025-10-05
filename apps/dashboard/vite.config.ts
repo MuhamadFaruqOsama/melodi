@@ -1,3 +1,5 @@
+import path from 'node:path'
+import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
@@ -13,6 +15,7 @@ export default defineConfig(({ mode }) => ({
       autoCodeSplitting: true,
     }),
     react(),
+    tailwindcss(),
     ...(mode !== 'production'
       ? [
           viteBundleAnalyzer({
@@ -26,5 +29,13 @@ export default defineConfig(({ mode }) => ({
   },
   esbuild: {
     legalComments: 'none',
+  },
+  resolve: {
+    alias: [
+      {
+        find: '@wiyora/ui',
+        replacement: path.resolve(__dirname, '../../packages/ui/src'),
+      },
+    ],
   },
 }))

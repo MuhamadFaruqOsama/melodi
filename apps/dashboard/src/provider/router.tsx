@@ -9,7 +9,11 @@ const router = createRouter({
   defaultPreloadStaleTime: 0,
   defaultPendingMinMs: 0,
   defaultPendingComponent: () => <div>Loading...</div>,
-  defaultNotFoundComponent: () => <div>Page Not Found</div>,
+  defaultNotFoundComponent: () => (
+    <div className="flex items-center justify-center h-full w-full min-h-screen">
+      <h1 className="text-3xl font-bold">Page Not Found</h1>
+    </div>
+  ),
   notFoundMode: 'root',
 })
 
