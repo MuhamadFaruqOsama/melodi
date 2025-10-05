@@ -4,7 +4,8 @@
     "baseUrl": ".",
     "rootDir": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@wiyora/ui/*": ["../../packages/ui/src/*"]
     },
     "outDir": "./dist"
   },
