@@ -1,7 +1,6 @@
 {
   "extends": "./base.json",
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/vite.tsconfig.tsbuildinfo",
     "target": "ESNext",
     "useDefineForClassFields": true,
     "module": "ESNext",

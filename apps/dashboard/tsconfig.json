@@ -5,9 +5,14 @@
     "rootDir": ".",
     "paths": {
       "@/*": ["./src/*"],
+      "@wiyora/ui": ["../../packages/ui/src"],
       "@wiyora/ui/*": ["../../packages/ui/src/*"]
     },
+    "noEmit": true,
     "outDir": "./dist"
   },
+  "references": [
+    { "path": "../../packages/ui" }
+  ],
   "include": ["src", "eslint.config.ts", "vite.config.ts"]
 }

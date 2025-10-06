@@ -33,4 +33,10 @@ export default defineConfig(({ mode }) => ({
   esbuild: {
     legalComments: 'none',
   },
+  output: {
+    manualChunks: {
+      vendors: ['react', 'react-dom'],
+      wiyora: ['@wiyora/ui'],
+    },
+  },
 }))

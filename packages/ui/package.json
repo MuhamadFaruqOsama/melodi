@@ -16,7 +16,8 @@
     "./components/*": "./src/components/*.tsx"
   },
   "scripts": {
-    "types": "tsc",
+    "build": "tsc --build",
+    "types": "tsc --noEmit",
     "lint": "eslint --cache --concurrency=auto --fix ."
   },
   "dependencies": {

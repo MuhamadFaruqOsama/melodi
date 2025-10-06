@@ -1,11 +1,15 @@
 {
   "extends": "@wiyora/typescript-config/base.json",
   "compilerOptions": {
+    "composite": true,
     "jsx": "react-jsx",
-    "baseUrl": ".",
+    "baseUrl": "./src/",
     "paths": {
-      "@/*": ["./src/*"]
-    }
+      "@/*": ["./*"]
+    },
+    "declaration": true,
+    "noEmit": false,
+    "outDir": "./dist"
   },
   "include": ["src", "eslint.config.ts"]
 }

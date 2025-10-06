@@ -1,7 +1,6 @@
 {
   "extends": "./base.json",
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/react.tsconfig.tsbuildinfo",
     "target": "ES2022",
     "useDefineForClassFields": true,
     "lib": [
