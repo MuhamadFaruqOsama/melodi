@@ -2,10 +2,8 @@ import process from 'node:process'
 import { compress } from '@hono/bun-compress'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
-import { inspectRoutes } from 'hono/dev'
 import { trimTrailingSlash } from 'hono/trailing-slash'
 import logging from '@/middlewares/logging'
-import { IS_PRODUCTION } from './constants/app'
 import config, { initConfig } from './libs/config'
 import db, { initDB } from './libs/database'
 import logger from './libs/logger'
@@ -29,26 +27,17 @@ app.use(cors())
 app.use(compress())
 app.use(trimTrailingSlash())
 
-// TODO: get connection
-
 const server = new Server(app)
-server.configure()
+server.configure().catch((err: Error) => {
+  logger.error({ err }, 'Error configuring server')
+  process.exit(1)
+})
 
 const conf = config()
-
-if (!IS_PRODUCTION) {
-  logger.info('Available routes:')
-  const routes = inspectRoutes(app).filter(({ isMiddleware }) => !isMiddleware)
-  for (const route of routes) {
-    logger.info(`- [${route.method}] ${route.path}`)
-  }
-}
 
 process.on('SIGTERM', () => {
   logger.info('SIGTERM signal received')
   logger.info('Closing http server')
-
-  // TODO: Close server if applicable
 
   db().destroy().catch((err: unknown) => {
     logger.error({ err }, 'Error destroying DB connection')

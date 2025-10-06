@@ -14,6 +14,8 @@ const envVarsSchema = z.object({
   DB_CONNECT_TIMEOUT: z.coerce.number().min(0, { message: 'DB_CONNECT_TIMEOUT must be 0 or greater' }).default(10000),
   DB_IDLE_TIMEOUT: z.coerce.number().min(0, { message: 'DB_IDLE_TIMEOUT must be 0 or greater' }).default(60000),
   DB_TIMEZONE: z.string().default('Z'),
+  SWAGGER_USER: z.string().default(''),
+  SWAGGER_PASSWORD: z.string().default(''),
 })
 
 export type EnvVarsSchemaType = z.infer<typeof envVarsSchema>

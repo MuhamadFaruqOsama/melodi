@@ -1,6 +1,12 @@
-import type { Hono } from 'hono'
+import { access, readdir } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { Hono } from 'hono'
+
+import { inspectRoutes } from 'hono/dev'
 import httpStatus from 'http-status'
+import { IS_PRODUCTION } from './constants/app'
 import { ApiError } from './libs/error'
+import logger from './libs/logger'
 import version from './libs/version'
 import errorHandler from './middlewares/error-handler'
 import { response } from './utils/response'
@@ -12,8 +18,7 @@ export class Server {
     this.app = app
   }
 
-  public configure() {
-    // Index path
+  public async configure() {
     this.app.get('/', (c) => {
       return response({
         c,
@@ -26,17 +31,64 @@ export class Server {
       })
     })
 
-    // Universal catchall
+    await this.loadRouter()
+
     this.app.notFound(() => {
       throw new ApiError(httpStatus.NOT_FOUND, 'Not found')
     })
 
     this.app.onError(errorHandler)
+    this.availableRoutes()
+  }
 
-    // defaultRoutes.forEach((route) => {
-    //   app.route(`${route.path}`, route.route)
-    // })
+  private async loadRouter() {
+    try {
+      const featuresDir = resolve(import.meta.dir, 'features')
+      const featureFolders = await readdir(featuresDir, { withFileTypes: true })
 
-    // TODO: add middlewares configuration here
+      if (featureFolders.length > 0) {
+        logger.info('Available features:')
+      }
+
+      for (const folder of featureFolders) {
+        if (!folder.isDirectory()) {
+          continue
+        }
+
+        const name = folder.name
+        const routePath = resolve(featuresDir, name, 'routes.ts')
+
+        try {
+          await access(routePath)
+        }
+        catch {
+          logger.warn(`- ${name} (skipped)`)
+          continue
+        }
+
+        const route = await import(routePath) as { default?: Hono }
+        if (route.default && route.default instanceof Hono) {
+          this.app.route(name, route.default)
+          logger.info(`- ${name}`)
+        }
+      }
+    }
+    catch (error) {
+      logger.error(
+        `Error loading routes: ${error instanceof Error ? error.message : String(error)}`,
+      )
+    }
+  }
+
+  private availableRoutes() {
+    if (IS_PRODUCTION) {
+      return
+    }
+
+    logger.info('Available routes:')
+    const routes = inspectRoutes(this.app).filter(({ isMiddleware }) => !isMiddleware)
+    for (const route of routes) {
+      logger.info(`- [${route.method}] ${route.path}`)
+    }
   }
 }

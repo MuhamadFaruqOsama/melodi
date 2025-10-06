@@ -10,7 +10,10 @@
   },
   "dependencies": {
     "@hono/bun-compress": "^0.1.0",
+    "@hono/standard-validator": "^0.1.5",
+    "@hono/swagger-ui": "^0.5.2",
     "hono": "^4.9.9",
+    "hono-openapi": "^1.1.0",
     "http-status": "^2.1.0",
     "kysely": "^0.28.7",
     "mysql2": "^3.15.1",

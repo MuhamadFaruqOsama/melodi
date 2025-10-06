@@ -1,5 +1,6 @@
 import type { ErrorHandler } from 'hono'
 import type { StatusCode } from 'hono/utils/http-status'
+import { HTTPException } from 'hono/http-exception'
 import httpStatus from 'http-status'
 import { ZodError } from 'zod'
 import { IS_PRODUCTION } from '@/constants/app'
@@ -42,6 +43,10 @@ export function errorConverter(err: unknown): ApiError {
 }
 
 const errorHandler: ErrorHandler = async (err, c) => {
+  if (err instanceof HTTPException) {
+    return err.getResponse()
+  }
+
   const error = errorConverter(err)
   if (IS_PRODUCTION && !error.isOperational) {
     error.statusCode = httpStatus.INTERNAL_SERVER_ERROR

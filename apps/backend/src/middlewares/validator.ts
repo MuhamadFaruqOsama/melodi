@@ -2,7 +2,9 @@
 // Modified to move error handling to ApiError and using zod validator v4 only
 
 import type { Context, Env, Input, MiddlewareHandler, TypedResponse, ValidationTargets } from 'hono'
+import type { ResolverReturnType } from 'hono-openapi'
 import type { input, output, ZodError, ZodType } from 'zod'
+import { resolver, uniqueSymbol } from 'hono-openapi'
 import { validator as baseValidator } from 'hono/validator'
 import httpStatus from 'http-status'
 import { ERROR_MESSAGES } from '@/constants/error'
@@ -54,9 +56,8 @@ function validator<
     out: { [K in Target]: Out }
   },
   V extends I = I,
->(target: Target, schema: T): MiddlewareHandler<E, P, V> {
-  // @ts-expect-error disable linter for this line
-  return baseValidator(target, async (value) => {
+>(target: Target, schema: T, options?: ResolverReturnType['options']): MiddlewareHandler<E, P, V> {
+  const middleware = baseValidator(target, async (value) => {
     let validatorValue = value
 
     if (target === 'header' && 'shape' in schema && typeof schema.shape === 'object' && schema.shape !== null) {
@@ -78,6 +79,15 @@ function validator<
     const data = ['form', 'json'].includes(target) ? formatZodError(result.error) : null
     const message = data ? ERROR_MESSAGES.VALIDATION : getErrorPhrase(result.error)
     throw new ApiError(httpStatus.BAD_REQUEST, message, data)
+  })
+
+  // @ts-expect-error disable linter for this line
+  return Object.assign(middleware, {
+    [uniqueSymbol]: {
+      target,
+      ...resolver(schema, options),
+      options,
+    },
   })
 }
 
