@@ -47,6 +47,8 @@
     "pcss",
     "postcss"
   ],
+
+  // Ignore generated files
   "files.watcherExclude": {
     "**/routeTree.gen.ts": true
   },
