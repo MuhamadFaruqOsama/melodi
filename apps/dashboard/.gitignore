@@ -380,3 +380,6 @@ next-env.d.ts
 ### Turbo ###
 # Turborepo task cache
 .turbo
+
+### Tanstack ###
+.tanstack

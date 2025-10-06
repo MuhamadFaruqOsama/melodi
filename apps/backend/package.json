@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "bun run --hot src/index.ts",
-    "build": "bun build src/index.ts --outdir=dist --minify",
+    "build": "bun --bun build src/index.ts --outdir=dist --minify --target bun",
     "lint": "eslint --cache --concurrency=auto --fix .",
     "start": "bun run dist/index.js",
     "types": "tsc --noEmit"
