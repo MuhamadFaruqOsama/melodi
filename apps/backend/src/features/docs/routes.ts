@@ -1,44 +1,60 @@
+import type { Hono } from 'hono'
+import type { EnvVarsSchemaType } from '@/libs/config'
 import { swaggerUI } from '@hono/swagger-ui'
-import { Hono } from 'hono'
 import { openAPIRouteHandler } from 'hono-openapi'
 import { basicAuth } from 'hono/basic-auth'
 import config from '@/libs/config'
 import version from '@/libs/version'
 
-const app = new Hono()
-const conf = config()
+class Docs {
+  private app: Hono
+  private conf: EnvVarsSchemaType
+  private basePath: string
 
-if (conf.SWAGGER_PASSWORD !== '' && conf.SWAGGER_USER !== '') {
-  app.use('/*', basicAuth({
-    username: conf.SWAGGER_USER,
-    password: conf.SWAGGER_PASSWORD,
-    realm: 'Swagger UI',
-  }))
+  constructor(app: Hono, basePath = '/docs') {
+    this.app = app
+    this.conf = config()
+    this.basePath = basePath
+
+    return this
+  }
+
+  public routes() {
+    const username = this.conf.SWAGGER_USER
+    const password = this.conf.SWAGGER_PASSWORD
+    if (username !== '' || password !== '') {
+      this.app.use(`${this.basePath}/*`, basicAuth({
+        username,
+        password,
+        realm: 'Swagger UI',
+      }))
+    }
+
+    this.app.get(
+      `${this.basePath}`,
+      swaggerUI({
+        url: `${this.basePath}/openapi`,
+      }),
+    )
+
+    this.app.get(
+      `${this.basePath}/openapi`,
+      openAPIRouteHandler(this.app, {
+        documentation: {
+          info: {
+            title: 'Wiyora Technology',
+            version: version(),
+            description: 'Core API',
+            contact: {
+              email: 'wiyoratechnology@gmail.com',
+              name: 'Wiyora Technology',
+              url: 'https://wiyoratechnology.com',
+            },
+          },
+        },
+      }),
+    )
+  }
 }
 
-app.get(
-  '/',
-  swaggerUI({
-    url: '/docs/openapi',
-  }),
-)
-
-app.get(
-  '/openapi',
-  openAPIRouteHandler(app, {
-    documentation: {
-      info: {
-        title: 'Wiyora Technology',
-        version: version(),
-        description: 'Core API',
-        contact: {
-          email: 'wiyoratechnology@gmail.com',
-          name: 'Wiyora Technology',
-          url: 'https://wiyoratechnology.com',
-        },
-      },
-    },
-  }),
-)
-
-export default app
+export default Docs

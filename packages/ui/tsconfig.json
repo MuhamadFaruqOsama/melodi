@@ -1,5 +1,9 @@
 {
   "extends": "@wiyora/typescript-config/base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false
+  },
   "references": [
     { "path": "tsconfig.app.json" },
     { "path": "tsconfig.bun.json" }

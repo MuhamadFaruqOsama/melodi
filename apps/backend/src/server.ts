@@ -5,6 +5,7 @@ import { Hono } from 'hono'
 import { inspectRoutes } from 'hono/dev'
 import httpStatus from 'http-status'
 import { IS_PRODUCTION } from './constants/app'
+import Docs from './features/docs/routes'
 import { ApiError } from './libs/error'
 import logger from './libs/logger'
 import version from './libs/version'
@@ -56,13 +57,17 @@ export class Server {
         }
 
         const name = folder.name
+        if (name === 'docs') {
+          continue
+        }
+
         const routePath = resolve(featuresDir, name, 'routes.ts')
 
         try {
           await access(routePath)
         }
         catch {
-          logger.warn(`- ${name} (skipped)`)
+          logger.warn(`- ${name} (skipped): File "routes.ts" not found`)
           continue
         }
 
@@ -70,8 +75,14 @@ export class Server {
         if (route.default && route.default instanceof Hono) {
           this.app.route(name, route.default)
           logger.info(`- ${name}`)
+          continue
         }
+
+        logger.warn(`- ${name} (skipped): No default export or not an instance of Hono`)
       }
+
+      const docs = new Docs(this.app)
+      docs.routes()
     }
     catch (error) {
       logger.error(
