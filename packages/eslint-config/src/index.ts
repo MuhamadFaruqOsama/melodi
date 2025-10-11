@@ -18,5 +18,10 @@ export default antfu(
       semi: false,
     },
   },
+  {
+    rules: {
+      'ts/strict-boolean-expressions': 'off',
+    },
+  },
   turbo.configs['flat/recommended'],
 )

@@ -16,6 +16,9 @@ const envVarsSchema = z.object({
   DB_TIMEZONE: z.string().default('Z'),
   SWAGGER_USER: z.string().default(''),
   SWAGGER_PASSWORD: z.string().default(''),
+  GOOGLE_CLIENT_ID: z.string(),
+  GOOGLE_CLIENT_SECRET: z.string(),
+  GOOGLE_CALLBACK_URL: z.url(),
 })
 
 export type EnvVarsSchemaType = z.infer<typeof envVarsSchema>

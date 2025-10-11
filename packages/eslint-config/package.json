@@ -11,7 +11,7 @@
     "./react": "./src/react.ts"
   },
   "scripts": {
-    "types": "tsc",
+    "types": "tsc --noEmit",
     "lint": "eslint --cache --concurrency=auto --fix ."
   },
   "devDependencies": {

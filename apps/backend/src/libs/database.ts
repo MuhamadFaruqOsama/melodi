@@ -1,12 +1,11 @@
+import type { DB } from '@/types/database'
 import { Kysely, MysqlDialect } from 'kysely'
 import { createPool } from 'mysql2'
 import { IS_PRODUCTION } from '@/constants/app'
 import config from './config'
 import logger from './logger'
 
-interface Database {}
-
-let dbInstance: Kysely<Database> | undefined
+let dbInstance: Kysely<DB> | undefined
 
 export function initDB(skipLogger = false) {
   const conf = config()
@@ -24,7 +23,7 @@ export function initDB(skipLogger = false) {
     }),
   })
 
-  dbInstance = new Kysely<Database>({
+  dbInstance = new Kysely<DB>({
     dialect,
     log: (event) => {
       if (skipLogger) {

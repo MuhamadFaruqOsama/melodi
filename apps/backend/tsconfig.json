@@ -8,5 +8,5 @@
     },
     "outDir": "./dist"
   },
-  "include": ["src", "eslint.config.ts", "kysely.config.ts"]
+  "include": ["src", "eslint.config.ts", "kysely.config.ts", "kysely-gen.config.ts"]
 }
