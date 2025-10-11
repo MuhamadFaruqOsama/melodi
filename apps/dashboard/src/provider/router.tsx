@@ -5,6 +5,11 @@ import { routeTree } from '@/routeTree.gen'
 
 const router = createRouter({
   routeTree,
+  context: {
+    auth: {
+      isLoggedIn: false,
+    },
+  },
   defaultPreload: 'intent',
   defaultPreloadStaleTime: 0,
   defaultPendingMinMs: 0,
@@ -27,7 +32,7 @@ declare module '@tanstack/react-router' {
   }
 }
 
-const RouteProvider: React.FC<React.PropsWithChildren> = () => {
+function RouteProvider() {
   return (
     <React.Suspense fallback={<div>Loading...</div>}>
       <RouterProvider router={router} />

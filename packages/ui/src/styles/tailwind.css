@@ -186,7 +186,7 @@ code {
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased scroll-smooth overflow-x-hidden;
   }
 
   button:not([disabled]),

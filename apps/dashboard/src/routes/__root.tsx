@@ -1,8 +1,9 @@
+import type { IRouterContext } from '@/types/app'
 import { TanStackDevtools } from '@tanstack/react-devtools'
-import { createRootRoute, Outlet } from '@tanstack/react-router'
+import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<IRouterContext>()({
   component: () => (
     <>
       <Outlet />

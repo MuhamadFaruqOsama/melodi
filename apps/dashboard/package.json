@@ -11,6 +11,7 @@
     "types": "tsc --noEmit"
   },
   "dependencies": {
+    "@tabler/icons-react": "^3.35.0",
     "@tanstack/react-router": "^1.132.37",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"

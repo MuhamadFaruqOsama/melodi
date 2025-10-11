@@ -1,2 +1,3 @@
-// eslint-disable-next-line node/prefer-global/process
-export const IS_PRODUCTION = process.env.NODE_ENV === 'production'
+export const IS_PRODUCTION = import.meta.env.MODE === 'production'
+
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''

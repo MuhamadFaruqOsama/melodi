@@ -1,0 +1,13 @@
+@reference '../../../packages/ui/src/styles/tailwind.css';
+
+@layer components {
+  .bg-login {
+    background: linear-gradient(
+      152.92deg,
+      rgba(0, 150, 90, 0.2) 4.54%,
+      rgba(0, 150, 90, 0.26) 34.2%,
+      rgba(0, 150, 90, 0.1) 77.55%
+    );
+    filter: blur(118px);
+  }
+}

@@ -2,6 +2,10 @@
   "extends": "@wiyora/typescript-config/base.json",
   "compilerOptions": {
     "composite": true,
+    "baseUrl": "./src/",
+    "paths": {
+      "@/*": ["./*"]
+    },
     "noEmit": false
   },
   "references": [
