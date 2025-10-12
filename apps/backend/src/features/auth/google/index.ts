@@ -25,7 +25,7 @@ class Google {
   state?: string
   loginHint?: string
   prompt?: 'none' | 'consent' | 'select_account'
-  user?: Partial<GoogleUser>
+  user?: GoogleUser
   grantedScopes?: string[]
   accessType?: 'offline' | 'online'
 

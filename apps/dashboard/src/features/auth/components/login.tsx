@@ -2,9 +2,22 @@ import { Button } from '@wiyora/ui/components/base/button'
 import { IconGoogle } from '@wiyora/ui/components/icon/google'
 import { Logo } from '@wiyora/ui/components/logo'
 import { Typography } from '@wiyora/ui/components/typography'
+import { useEffect } from 'react'
+import { toast } from 'sonner'
 import { API_BASE_URL } from '@/constants/app'
+import { Route } from '@/routes/_auth/login'
 
 export function Login() {
+  const { message } = Route.useSearch()
+
+  useEffect(() => {
+    if (!message) {
+      return
+    }
+
+    toast.error(atob(message))
+  }, [message])
+
   return (
     <div className="w-full max-w-lg space-y-10 px-3 lg:px-6">
       <div className="space-y-5">

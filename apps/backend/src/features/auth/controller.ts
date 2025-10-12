@@ -1,11 +1,15 @@
 import type { Context } from 'hono'
-import { getCookie, setCookie } from 'hono/cookie'
-import status from 'http-status'
+import { add, getUnixTime } from 'date-fns'
+import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
+import { sign } from 'hono/jwt'
+import { parse } from 'tinyduration'
 import { IS_PRODUCTION } from '@/constants/app'
-import { ApiError } from '@/libs/error'
+import config from '@/libs/config'
+import { getEmailDomain } from '@/utils/auth'
+import { toBase64 } from '@/utils/encrypt'
 import { getRandomState } from '@/utils/random'
-import { response } from '@/utils/response'
 import Google from './google'
+import { getByEmail, updateLastSignIn } from './repository'
 
 export function googleRedirect(c: Context) {
   const state = getRandomState()
@@ -24,26 +28,66 @@ export function googleRedirect(c: Context) {
 }
 
 export async function googleCallback(c: Context) {
-  const code = c.req.query('code')
-  if (!code) {
-    throw new ApiError(status.BAD_REQUEST, 'Request is invalid')
+  const conf = config()
+  let message = ''
+
+  try {
+    const code = c.req.query('code')
+    const state = c.req.query('state')
+    const storedState = getCookie(c, 'state')
+    if (!code || state !== storedState) {
+      throw new Error('Request is invalid, please try again later.')
+    }
+
+    deleteCookie(c, 'state')
+    const auth = new Google({
+      code,
+    })
+
+    await auth.getUserData()
+    if (!auth.user) {
+      throw new Error('Failed to get user data from Google, please try again later.')
+    }
+
+    const userDomain = getEmailDomain(auth.user.email)
+    const allowedDomain = conf.AUTH_ALLOWED_DOMAINS
+    if (!userDomain || (allowedDomain.length > 0 && !allowedDomain.includes(userDomain))) {
+      throw new Error('Your email is not allowed to access this application.')
+    }
+
+    const user = await getByEmail(auth.user.email)
+    if (!user) {
+      throw new Error('Cannot find your account, please contact the administrator.')
+    }
+
+    await updateLastSignIn(user.id, auth.user.picture)
+
+    const now = new Date()
+    const duration = parse(conf.AUTH_JWT_EXPIRES_IN)
+    const expDate = add(now, duration)
+    const token = await sign({
+      email: user.email,
+      sub: user.id,
+      exp: getUnixTime(expDate),
+      iat: getUnixTime(now),
+      nbf: getUnixTime(now),
+    }, conf.AUTH_JWT_SECRET)
+
+    setCookie(c, 'token', token, {
+      maxAge: duration?.seconds ?? 0,
+      httpOnly: true,
+      path: '/',
+      secure: IS_PRODUCTION,
+    })
+
+    message = 'Login successful!'
+  }
+  catch (error) {
+    message = (error as Error).message || 'An unknown error occurred, please try again later.'
   }
 
-  const auth = new Google({
-    code,
-  })
-
-  const state = c.req.query('state')
-  const storedState = getCookie(c, 'state')
-  if (state !== storedState) {
-    throw new ApiError(status.UNAUTHORIZED)
-  }
-
-  await auth.getUserData()
-
-  return response({
-    c,
-    message: 'Login successful',
-    data: auth.user,
-  })
+  // TODO: change to token or anything, if valid return to the dashboard, otherwise return message
+  const redirectUrl = new URL(conf.AUTH_FRONTEND_LOGIN_URL)
+  redirectUrl.searchParams.set('message', toBase64(message))
+  return c.redirect(redirectUrl.toString())
 }

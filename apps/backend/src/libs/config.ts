@@ -19,6 +19,22 @@ const envVarsSchema = z.object({
   GOOGLE_CLIENT_ID: z.string(),
   GOOGLE_CLIENT_SECRET: z.string(),
   GOOGLE_CALLBACK_URL: z.url(),
+  AUTH_ALLOWED_DOMAINS: z
+    .string()
+    .default('')
+    .transform(val =>
+      val
+        .split(',')
+        .map(domain => domain.trim())
+        .filter(domain => domain.length > 0),
+    )
+    .refine(
+      domains => domains.every(domain => /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(domain)),
+      { message: 'One or more domains are invalid in AUTH_ALLOWED_DOMAINS' },
+    ),
+  AUTH_FRONTEND_LOGIN_URL: z.url().default('http://localhost:5173/login'),
+  AUTH_JWT_SECRET: z.string().min(32, { message: 'AUTH_JWT_SECRET must be at least 32 characters long' }),
+  AUTH_JWT_EXPIRES_IN: z.iso.duration().default('P7D'),
 })
 
 export type EnvVarsSchemaType = z.infer<typeof envVarsSchema>
