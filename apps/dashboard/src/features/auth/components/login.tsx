@@ -9,14 +9,22 @@ import { Route } from '@/routes/_auth/login'
 
 export function Login() {
   const { message } = Route.useSearch()
+  const navigate = Route.useNavigate()
 
   useEffect(() => {
     if (!message) {
       return
     }
 
-    toast.error(atob(message))
-  }, [message])
+    toast.error(atob(message), {
+      duration: 8000,
+      action: {
+        label: 'Close',
+        onClick: () => toast.dismiss(),
+      },
+    })
+    void navigate({ search: {}, replace: true })
+  }, [message, navigate])
 
   return (
     <div className="w-full max-w-lg space-y-10 px-3 lg:px-6">

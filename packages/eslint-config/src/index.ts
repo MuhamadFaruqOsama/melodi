@@ -1,8 +1,9 @@
 import antfu from '@antfu/eslint-config'
 import turbo from 'eslint-plugin-turbo'
+
 import javascriptRules from './rules/javascript'
 
-export default antfu(
+const config: ReturnType<typeof antfu> = antfu(
   {
     type: 'app',
     typescript: {
@@ -25,3 +26,5 @@ export default antfu(
   },
   turbo.configs['flat/recommended'],
 )
+
+export default config

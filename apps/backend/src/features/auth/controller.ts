@@ -32,6 +32,28 @@ export async function googleCallback(c: Context) {
   let message = ''
 
   try {
+    const error = c.req.query('error')
+    if (error) {
+      switch (error) {
+        case 'access_denied':
+          throw new Error('You have denied access to your Google account.')
+        case 'invalid_request':
+          throw new Error('The authentication request is invalid, please try again later.')
+        case 'unauthorized_client':
+          throw new Error('The client is not authorized to request an authorization code.')
+        case 'unsupported_response_type':
+          throw new Error('The response type is not supported by the authorization server.')
+        case 'invalid_scope':
+          throw new Error('The requested scope is invalid, unknown, or malformed.')
+        case 'server_error':
+          throw new Error('The authorization server encountered an error, please try again later.')
+        case 'temporarily_unavailable':
+          throw new Error('The authorization server is temporarily unavailable, please try again later.')
+        default:
+          throw new Error('An error occurred during Google authentication, please try again later.')
+      }
+    }
+
     const code = c.req.query('code')
     const state = c.req.query('state')
     const storedState = getCookie(c, 'state')

@@ -1,5 +1,5 @@
 {
-  "extends": "@wiyora/typescript-config/base.json",
+  "extends": "@wiyora/typescript-config/react.json",
   "compilerOptions": {
     "composite": true,
     "jsx": "react-jsx",
