@@ -1,25 +1,23 @@
-import { QueryClient } from '@tanstack/react-query'
+import type { IAuthContext } from '@/types/auth'
 import { createRouter, RouterProvider } from '@tanstack/react-router'
-
+import LoadingScreen from '@wiyora/ui/components/loading-screen'
 import React from 'react'
 import { routeTree } from '@/routeTree.gen'
-import TanStackQueryProvider from './query'
+import { useAuth } from './auth'
+import { queryClient } from './query'
 
-const queryClient = new QueryClient()
 const router = createRouter({
   routeTree,
   context: {
     queryClient,
-    auth: {
-      isLoggedIn: false,
-    },
+    auth: ({} as IAuthContext),
   },
   defaultPreload: 'intent',
   defaultPreloadStaleTime: 0,
   defaultPendingMinMs: 0,
   scrollRestoration: true,
   defaultStructuralSharing: true,
-  defaultPendingComponent: () => <div>Loading...</div>,
+  defaultPendingComponent: () => <LoadingScreen message="Loading pages..." />,
   defaultNotFoundComponent: () => (
     <div className="flex items-center justify-center h-full w-full min-h-screen">
       <h1 className="text-3xl font-bold">Page Not Found</h1>
@@ -39,11 +37,11 @@ declare module '@tanstack/react-router' {
 }
 
 function RouteProvider() {
+  const auth = useAuth()
+
   return (
-    <React.Suspense fallback={<div>Loading...</div>}>
-      <TanStackQueryProvider queryClient={queryClient}>
-        <RouterProvider router={router} />
-      </TanStackQueryProvider>
+    <React.Suspense fallback={<LoadingScreen message="Loading the route..." />}>
+      <RouterProvider router={router} context={{ auth }} />
     </React.Suspense>
   )
 }

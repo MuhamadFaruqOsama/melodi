@@ -6,7 +6,7 @@ export function Login() {
   const { token } = Route.useSearch()
 
   if (token) {
-    return <LoginVerify />
+    return <LoginVerify token={token} />
   }
 
   return <LoginView />

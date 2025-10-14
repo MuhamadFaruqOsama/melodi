@@ -8,4 +8,11 @@ export interface IAuthUser {
 export interface IAuthContext {
   user?: IAuthUser
   isLoggedIn: boolean
+  login: (user: IAuthUser, token?: string) => void
+  logout: () => Promise<void>
+}
+
+export interface IAuthVerify {
+  access_token: string
+  user: IAuthUser
 }

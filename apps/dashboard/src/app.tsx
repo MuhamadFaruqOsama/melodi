@@ -1,10 +1,16 @@
 import { Toaster } from '@wiyora/ui/components/base/sonner'
 import RouteProvider from '@/provider/router'
+import { AuthProvider } from './provider/auth'
+import TanStackQueryProvider, { queryClient } from './provider/query'
 
 function App() {
   return (
     <>
-      <RouteProvider />
+      <TanStackQueryProvider queryClient={queryClient}>
+        <AuthProvider>
+          <RouteProvider />
+        </AuthProvider>
+      </TanStackQueryProvider>
       <Toaster />
     </>
   )
