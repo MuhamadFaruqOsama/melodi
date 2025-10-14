@@ -1,11 +1,15 @@
+import { QueryClient } from '@tanstack/react-query'
 import { createRouter, RouterProvider } from '@tanstack/react-router'
+
 import React from 'react'
-
 import { routeTree } from '@/routeTree.gen'
+import TanStackQueryProvider from './query'
 
+const queryClient = new QueryClient()
 const router = createRouter({
   routeTree,
   context: {
+    queryClient,
     auth: {
       isLoggedIn: false,
     },
@@ -13,6 +17,8 @@ const router = createRouter({
   defaultPreload: 'intent',
   defaultPreloadStaleTime: 0,
   defaultPendingMinMs: 0,
+  scrollRestoration: true,
+  defaultStructuralSharing: true,
   defaultPendingComponent: () => <div>Loading...</div>,
   defaultNotFoundComponent: () => (
     <div className="flex items-center justify-center h-full w-full min-h-screen">
@@ -35,7 +41,9 @@ declare module '@tanstack/react-router' {
 function RouteProvider() {
   return (
     <React.Suspense fallback={<div>Loading...</div>}>
-      <RouterProvider router={router} />
+      <TanStackQueryProvider queryClient={queryClient}>
+        <RouterProvider router={router} />
+      </TanStackQueryProvider>
     </React.Suspense>
   )
 }
