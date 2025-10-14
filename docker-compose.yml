@@ -1,0 +1,34 @@
+services:
+  mysql:
+    image: mysql
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_USER: "rizalarfiyan"
+      MYSQL_PASSWORD: "rizalarfiyan"
+      MYSQL_ROOT_PASSWORD: "password"
+      MYSQL_DATABASE: "wiyora"
+      MYSQL_ROOT_HOST: "%"
+      TZ: Asia/Jakarta
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    image: redis
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+

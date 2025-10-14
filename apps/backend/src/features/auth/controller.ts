@@ -2,14 +2,16 @@ import type { Context } from 'hono'
 import { add, getUnixTime } from 'date-fns'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { sign } from 'hono/jwt'
+import status from 'http-status'
 import { parse } from 'tinyduration'
 import { IS_PRODUCTION } from '@/constants/app'
 import config from '@/libs/config'
+import { ApiError } from '@/libs/error'
 import { getEmailDomain } from '@/utils/auth'
-import { toBase64 } from '@/utils/encrypt'
-import { getRandomState } from '@/utils/random'
+import { getRandomState, nanoid } from '@/utils/random'
+import { response } from '@/utils/response'
 import Google from './google'
-import { getByEmail, updateLastSignIn } from './repository'
+import { getByEmail, getVerification, setVerification, updateLastSignIn } from './repository'
 
 export function googleRedirect(c: Context) {
   const state = getRandomState()
@@ -29,7 +31,7 @@ export function googleRedirect(c: Context) {
 
 export async function googleCallback(c: Context) {
   const conf = config()
-  let message = ''
+  const token = nanoid(32)
 
   try {
     const error = c.req.query('error')
@@ -87,7 +89,7 @@ export async function googleCallback(c: Context) {
     const now = new Date()
     const duration = parse(conf.AUTH_JWT_EXPIRES_IN)
     const expDate = add(now, duration)
-    const token = await sign({
+    const jwtToken = await sign({
       email: user.email,
       sub: user.id,
       exp: getUnixTime(expDate),
@@ -95,21 +97,36 @@ export async function googleCallback(c: Context) {
       nbf: getUnixTime(now),
     }, conf.AUTH_JWT_SECRET)
 
-    setCookie(c, 'token', token, {
-      maxAge: duration?.seconds ?? 0,
-      httpOnly: true,
-      path: '/',
-      secure: IS_PRODUCTION,
+    await setVerification(token, {
+      message: 'Login successful!',
+      token: jwtToken,
     })
-
-    message = 'Login successful!'
   }
   catch (error) {
-    message = (error as Error).message || 'An unknown error occurred, please try again later.'
+    const message = (error as Error).message || 'An unknown error occurred, please try again later.'
+    await setVerification(token, {
+      message,
+    })
   }
 
-  // TODO: change to token or anything, if valid return to the dashboard, otherwise return message
   const redirectUrl = new URL(conf.AUTH_FRONTEND_LOGIN_URL)
-  redirectUrl.searchParams.set('message', toBase64(message))
+  redirectUrl.searchParams.set('token', token)
   return c.redirect(redirectUrl.toString())
+}
+
+export async function verifyToken(c: Context, token: string) {
+  const payload = await getVerification(token)
+  if (!payload) {
+    throw new ApiError(status.UNPROCESSABLE_ENTITY, 'Invalid token')
+  }
+
+  return response({
+    c,
+    message: payload.message,
+    data: payload?.token
+      ? {
+          token: payload.token,
+        }
+      : null,
+  })
 }

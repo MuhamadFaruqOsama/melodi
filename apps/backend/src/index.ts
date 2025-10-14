@@ -7,6 +7,7 @@ import logging from '@/middlewares/logging'
 import config, { initConfig } from './libs/config'
 import db, { initDB } from './libs/database'
 import logger from './libs/logger'
+import redis, { initRedis } from './libs/redis'
 import version, { initVersion } from './libs/version'
 import { Server } from './server'
 import './utils/zod'
@@ -18,6 +19,9 @@ logger.info(`Backend version: ${version()}`)
 
 logger.info('Initializing database...')
 initDB()
+
+logger.info('Initializing redis...')
+initRedis()
 
 logger.info('Starting backend server...')
 const app = new Hono()
@@ -39,9 +43,13 @@ process.on('SIGTERM', () => {
   logger.info('SIGTERM signal received')
   logger.info('Closing http server')
 
+  logger.info('Closing database connection...')
   db().destroy().catch((err: unknown) => {
     logger.error({ err }, 'Error destroying DB connection')
   })
+
+  logger.info('Closing redis connection...')
+  redis().close()
 
   logger.info('Exiting...')
   process.exit(0)

@@ -1,7 +1,9 @@
-export function rand(length: number = 8) {
-  return Math.random().toString(36).slice(2, 2 + length)
-}
+import { customAlphabet } from 'nanoid'
 
 export function getRandomState() {
-  return `${rand(6)}-${rand(6)}`
+  return nanoid(12)
+}
+
+export function nanoid(size: number = 16) {
+  return customAlphabet('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', size)()
 }
