@@ -10,7 +10,7 @@ interface ResponseProps<T = unknown> {
   other?: Record<string, unknown>
 }
 
-export function response<T = unknown>({ c, data = null, message, status = httpStatus.OK, other = {} }: ResponseProps<T>): Response {
+export function response<T>({ c, data = null, message, status = httpStatus.OK, other = {} }: ResponseProps<T>): Response {
   const httpMessage = httpStatus[`${status}_NAME` as keyof typeof httpStatus] as string | undefined
 
   c.status(status)

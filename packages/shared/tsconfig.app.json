@@ -1,0 +1,14 @@
+{
+  "extends": "@wiyora/typescript-config/base.json",
+  "compilerOptions": {
+    "composite": true,
+    "baseUrl": "./src/",
+    "paths": {
+      "@/*": ["./*"]
+    },
+    "declaration": true,
+    "noEmit": false,
+    "outDir": "./dist"
+  },
+  "include": ["src"]
+}

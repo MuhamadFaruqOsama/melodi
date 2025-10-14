@@ -1,5 +1,4 @@
-import type { AxiosError } from 'axios'
-import type { IAuthVerify } from '@/types/auth'
+import type { AuthVerify } from '@wiyora/shared/types/auth'
 import type { BaseResponse } from '@/types/response'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
@@ -11,6 +10,7 @@ import {
   EmptyTitle,
 } from '@wiyora/ui/components/base/empty'
 import { Spinner } from '@wiyora/ui/components/base/spinner'
+import { useCallback } from 'react'
 import { toast } from 'sonner'
 import axios from '@/libs/axios'
 import { useAuth } from '@/provider/auth'
@@ -23,12 +23,27 @@ export function LoginVerify({ token }: LoginVerifyProps) {
   const navigate = useNavigate()
   const auth = useAuth()
 
+  const onError = useCallback(async (message?: string) => {
+    toast.error(message || 'Failed to verify your account, please try again later.')
+    await navigate({
+      to: '/login',
+      search: {
+        token: undefined,
+      },
+      replace: true,
+    })
+  }, [navigate])
+
   useQuery({
     queryKey: ['verification'],
     queryFn: async () => {
-      return axios.get<BaseResponse<IAuthVerify>>(`/auth/verify/${token}`)
+      return axios.get<BaseResponse<AuthVerify>>(`/auth/verify/${token}`)
         .then(async (res) => {
           const { data, message } = res.data
+          if (!data) {
+            return onError()
+          }
+
           auth.login(data.user, data.access_token)
           toast.success(message)
           await navigate({
@@ -36,16 +51,7 @@ export function LoginVerify({ token }: LoginVerifyProps) {
             replace: true,
           })
         })
-        .catch(async (err: AxiosError<BaseResponse<IAuthVerify>>) => {
-          toast.warning(err.response?.data.message)
-          await navigate({
-            to: '/login',
-            search: {
-              token: undefined,
-            },
-            replace: true,
-          })
-        })
+        .catch(onError)
     },
   })
 

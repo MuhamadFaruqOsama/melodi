@@ -1,0 +1,8 @@
+{
+  "extends": "@wiyora/typescript-config/base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false
+  },
+  "include": ["eslint.config.ts"]
+}

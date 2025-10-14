@@ -99,7 +99,15 @@ export async function googleCallback(c: Context) {
 
     await setVerification(token, {
       message: 'Login successful!',
-      token: jwtToken,
+      data: {
+        access_token: jwtToken,
+        user: {
+          id: user.id,
+          email: user.email,
+          name: user.name,
+          avatar: user.avatar,
+        },
+      },
     })
   }
   catch (error) {
@@ -120,13 +128,10 @@ export async function verifyToken(c: Context, token: string) {
     throw new ApiError(status.UNPROCESSABLE_ENTITY, 'Invalid token')
   }
 
+  const { message, data } = payload
   return response({
     c,
-    message: payload.message,
-    data: payload?.token
-      ? {
-          token: payload.token,
-        }
-      : null,
+    message,
+    data,
   })
 }

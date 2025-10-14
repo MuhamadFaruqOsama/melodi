@@ -1,4 +1,5 @@
 import type { Selectable } from 'kysely'
+import type { VerificationPayload } from './types'
 import type { Users } from '@/types/database'
 import { REDIS_KEYS } from '@/constants/redist'
 import database from '@/libs/database'
@@ -10,12 +11,6 @@ export async function getByEmail(email: string): Promise<Selectable<Users> | und
 
 export async function updateLastSignIn(userId: number, avatar: string): Promise<void> {
   await database().updateTable('users').set({ last_logged_in: new Date(), avatar }).where('id', '=', userId).execute()
-}
-
-// TODO: add user response later
-interface VerificationPayload {
-  message: string
-  token?: string
 }
 
 export async function setVerification(token: string, payload: VerificationPayload): Promise<void> {

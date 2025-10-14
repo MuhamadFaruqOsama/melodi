@@ -1,5 +1,6 @@
+import type { AuthMe } from '@wiyora/shared/types/auth'
 import type { AxiosError } from 'axios'
-import type { IAuthContext, IAuthUser } from '@/types/auth'
+import type { IAuthContext } from '@/types/auth'
 import type { BaseResponse } from '@/types/response'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import LoadingScreen from '@wiyora/ui/components/loading-screen'
@@ -12,11 +13,11 @@ import axios from '@/libs/axios'
 const [BaseAuthProvider, useAuth] = safeContext<IAuthContext>('Auth Provider component was not found in tree')
 
 function AuthProvider({ children }: React.PropsWithChildren) {
-  const isActiveUser = !!localStorage.getItem(KEY_ACCESS_TOKEN)
-  const [user, setUser] = useState<IAuthUser>()
+  const isActiveUser = localStorage.getItem(KEY_ACCESS_TOKEN) !== undefined
+  const [user, setUser] = useState<AuthMe>()
   const [isLoggedIn, setIsLoggedIn] = useState(isActiveUser)
 
-  const login = useCallback((user: IAuthUser, token?: string) => {
+  const login = useCallback((user: AuthMe, token?: string) => {
     if (token) {
       localStorage.setItem(KEY_ACCESS_TOKEN, token)
     }
@@ -34,7 +35,7 @@ function AuthProvider({ children }: React.PropsWithChildren) {
   const { isLoading } = useQuery({
     queryKey: ['me'],
     queryFn: async () => {
-      return axios.get<BaseResponse<IAuthUser>>('/auth/me')
+      return axios.get<BaseResponse<AuthMe>>('/auth/me')
         .then((res) => {
           login(res.data.data)
         })
