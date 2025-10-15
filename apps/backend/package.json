@@ -6,7 +6,17 @@
     "build": "bun --bun build src/index.ts --outdir=dist --minify --target bun",
     "lint": "eslint --cache --concurrency=auto --fix .",
     "start": "bun run dist/index.js",
-    "types": "tsc --noEmit"
+    "types": "tsc --noEmit",
+    "type-gen": "bunx --bun kysely-codegen --config-file kysely-gen.config.ts",
+    "migrate:down": "bunx --bun kysely migrate down",
+    "migrate:latest": "bunx --bun kysely migrate latest",
+    "migrate:list": "bunx --bun kysely migrate list",
+    "migrate:make": "bunx --bun kysely migrate make",
+    "migrate:rollback": "bunx --bun kysely migrate rollback",
+    "migrate:up": "bunx --bun kysely migrate up",
+    "seed:list": "bunx --bun kysely seed list",
+    "seed:make": "bunx --bun kysely seed make",
+    "seed:run": "bunx --bun kysely seed run"
   },
   "dependencies": {
     "@hono/bun-compress": "^0.1.0",
