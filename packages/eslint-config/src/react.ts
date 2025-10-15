@@ -18,11 +18,14 @@ const config: ReturnType<typeof antfu> = antfu(
     },
     typescript: {
       tsconfigPath: './tsconfig.json',
+      overridesTypeAware: {
+        'ts/no-misused-promises': 'off',
+        'ts/strict-boolean-expressions': 'off',
+      },
       overrides: {
         'ts/no-unsafe-argument': 'off',
         'ts/no-unsafe-call': 'off',
         'ts/no-unsafe-assignment': 'off',
-        'ts/strict-boolean-expressions': 'off',
       },
     },
     formatters: {
@@ -38,11 +41,6 @@ const config: ReturnType<typeof antfu> = antfu(
       quotes: 'single',
       semi: false,
       jsx: true,
-    },
-  },
-  {
-    rules: {
-      'ts/strict-boolean-expressions': 'off',
     },
   },
   turbo.configs['flat/recommended'],

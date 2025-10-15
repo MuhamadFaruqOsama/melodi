@@ -8,6 +8,9 @@ const config: ReturnType<typeof antfu> = antfu(
     type: 'app',
     typescript: {
       tsconfigPath: './tsconfig.json',
+      overridesTypeAware: {
+        'ts/strict-boolean-expressions': 'off',
+      },
     },
     unicorn: true,
     javascript: {
@@ -17,11 +20,6 @@ const config: ReturnType<typeof antfu> = antfu(
       indent: 2,
       quotes: 'single',
       semi: false,
-    },
-  },
-  {
-    rules: {
-      'ts/strict-boolean-expressions': 'off',
     },
   },
   turbo.configs['flat/recommended'],

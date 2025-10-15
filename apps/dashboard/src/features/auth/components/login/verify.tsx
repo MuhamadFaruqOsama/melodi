@@ -1,7 +1,7 @@
 import type { AuthVerify } from '@wiyora/shared/types/auth'
 import type { BaseResponse } from '@/types/response'
 import { useQuery } from '@tanstack/react-query'
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useRouter } from '@tanstack/react-router'
 import {
   Empty,
   EmptyDescription,
@@ -21,40 +21,42 @@ interface LoginVerifyProps {
 
 export function LoginVerify({ token }: LoginVerifyProps) {
   const navigate = useNavigate()
+  const router = useRouter()
   const auth = useAuth()
 
-  const onError = useCallback(async (message?: string) => {
-    toast.error(message || 'Failed to verify your account, please try again later.')
-    await navigate({
-      to: '/login',
-      search: {
-        token: undefined,
-      },
-      replace: true,
-    })
-  }, [navigate])
+  const verifyAccount = useCallback(async () => {
+    try {
+      const res = await axios.get<BaseResponse<AuthVerify>>(`/auth/verify/${token}`)
+      const { data, message } = res.data
+      if (!data) {
+        throw new Error('Invalid user verify')
+      }
+
+      auth.login(data.user, data.access_token)
+      await router.invalidate()
+      toast.success(message)
+
+      await navigate({
+        to: '/dashboard',
+        replace: true,
+      })
+    }
+    catch {
+      toast.error('Failed to verify your account, please try again later.')
+      await navigate({
+        to: '/login',
+        search: {
+          token: undefined,
+        },
+        replace: true,
+      })
+    }
+  }, [auth, navigate, router, token])
 
   useQuery({
     queryKey: ['verification'],
-    queryFn: async () => {
-      return axios.get<BaseResponse<AuthVerify>>(`/auth/verify/${token}`)
-        .then(async (res) => {
-          const { data, message } = res.data
-          if (!data) {
-            return onError()
-          }
-
-          auth.login(data.user, data.access_token)
-          toast.success(message)
-          await navigate({
-            to: '/dashboard',
-            replace: true,
-          })
-
-          return null
-        })
-        .catch(onError)
-    },
+    queryFn: verifyAccount,
+    enabled: !!token,
   })
 
   return (
