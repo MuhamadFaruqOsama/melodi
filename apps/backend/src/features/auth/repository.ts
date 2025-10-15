@@ -55,3 +55,19 @@ export async function getVerification(token: string, isOnce = true): Promise<Ver
 
   return JSON.parse(data) as VerificationPayload
 }
+
+export async function blacklistToken(token: string, exp: number): Promise<void> {
+  const key = REDIS_KEYS.AUTH_JWT_BLACKLISTS
+  const now = Math.floor(Date.now() / 1000)
+  const ttl = exp - now
+  if (ttl < 0) {
+    return
+  }
+
+  await redis().hset(key, token, '1')
+  await redis().hexpire(key, ttl, 'FIELDS', 1, token)
+}
+
+export async function isTokenBlacklisted(token: string): Promise<boolean> {
+  return redis().hexists(REDIS_KEYS.AUTH_JWT_BLACKLISTS, token)
+}

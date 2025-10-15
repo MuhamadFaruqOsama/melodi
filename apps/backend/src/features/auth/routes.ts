@@ -6,7 +6,7 @@ import { z } from 'zod'
 import auth from '@/middlewares/auth'
 import validator from '@/middlewares/validator'
 import { response } from '@/utils/response'
-import { googleCallback, googleRedirect, verifyToken } from './controller'
+import { googleCallback, googleRedirect, logout, verifyToken } from './controller'
 
 const app = new Hono()
 
@@ -103,11 +103,9 @@ app.post(
   }),
   auth(),
   async (c) => {
-    return response({
-      c,
-      message: 'User logged out successfully',
-      data: null,
-    })
+    const token = c.get('access_token')
+    const jwt = c.get('jwt')
+    return logout(c, token, jwt)
   },
 )
 

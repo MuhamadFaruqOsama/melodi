@@ -1,3 +1,4 @@
+import type { AuthJwtPayload } from '@wiyora/shared/types/auth'
 import type { Context } from 'hono'
 import { add, getUnixTime } from 'date-fns'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
@@ -11,7 +12,7 @@ import { getEmailDomain } from '@/utils/auth'
 import { getRandomState, nanoid } from '@/utils/random'
 import { response } from '@/utils/response'
 import Google from './google'
-import { getByEmail, getVerification, setVerification, updateLastSignIn } from './repository'
+import { blacklistToken, getByEmail, getVerification, setVerification, updateLastSignIn } from './repository'
 
 export function googleRedirect(c: Context) {
   const state = getRandomState()
@@ -89,13 +90,16 @@ export async function googleCallback(c: Context) {
     const now = new Date()
     const duration = parse(conf.AUTH_JWT_EXPIRES_IN)
     const expDate = add(now, duration)
-    const jwtToken = await sign({
-      email: user.email,
+
+    const payload: AuthJwtPayload = {
       sub: user.id,
+      email: user.email,
       exp: getUnixTime(expDate),
       iat: getUnixTime(now),
       nbf: getUnixTime(now),
-    }, conf.AUTH_JWT_SECRET)
+    }
+
+    const jwtToken = await sign(payload, conf.AUTH_JWT_SECRET)
 
     await setVerification(token, {
       message: 'Login successful!',
@@ -133,5 +137,15 @@ export async function verifyToken(c: Context, token: string) {
     c,
     message,
     data,
+  })
+}
+
+export async function logout(c: Context, token: string, jwt: AuthJwtPayload) {
+  await blacklistToken(token, jwt.exp)
+
+  return response({
+    c,
+    message: 'User logged out successfully',
+    data: null,
   })
 }

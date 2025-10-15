@@ -1,15 +1,17 @@
-import type { AuthMe } from '@wiyora/shared/types/auth'
+import type { AuthJwtPayload, AuthMe } from '@wiyora/shared/types/auth'
 import type { Context, MiddlewareHandler, Next } from 'hono'
 import { createMiddleware } from 'hono/factory'
 import { verify } from 'hono/jwt'
 import status from 'http-status'
-import { getByIdCache } from '@/features/auth/repository'
+import { getByIdCache, isTokenBlacklisted } from '@/features/auth/repository'
 import config from '@/libs/config'
 import { ApiError } from '@/libs/error'
 
 interface AuthMiddleware {
   Variables: {
     user: AuthMe
+    jwt: AuthJwtPayload
+    access_token: string
   }
 }
 
@@ -33,17 +35,28 @@ function auth(): MiddlewareHandler<AuthMiddleware> {
       const payload = await verify(token, AUTH_JWT_SECRET)
 
       if (!payload || typeof payload.sub !== 'number') {
-        throw new Error('Invalid token payload')
+        throw new Error('Token verification failed')
+      }
+
+      const isBlacklist = await isTokenBlacklisted(token)
+      if (isBlacklist) {
+        throw new Error('Token is invalid, please login again')
       }
 
       const userId = payload.sub
       const user = await getByIdCache(userId)
+      if (!user) {
+        throw new Error('User not found')
+      }
+
       ctx.set('user', user)
+      ctx.set('jwt', payload)
+      ctx.set('access_token', token)
 
       await next()
     }
-    catch {
-      throw new ApiError(status.UNAUTHORIZED, 'Token verification failed')
+    catch (err) {
+      throw new ApiError(status.UNAUTHORIZED, (err as Error).message)
     }
   })
 }
