@@ -99,7 +99,8 @@ export class Server {
     logger.info('Available routes:')
     const routes = inspectRoutes(this.app).filter(({ isMiddleware }) => !isMiddleware)
     for (const route of routes) {
-      logger.info(`- [${route.method}] ${route.path}`)
+      const method = `[${route.method}]`.padEnd(8)
+      logger.info(`- ${method} ${route.path}`)
     }
   }
 }

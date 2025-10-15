@@ -1,4 +1,3 @@
-import type { IAuthContext } from '@/types/auth'
 import { createRouter, RouterProvider } from '@tanstack/react-router'
 import LoadingScreen from '@wiyora/ui/components/loading-screen'
 import React from 'react'
@@ -10,7 +9,7 @@ const router = createRouter({
   routeTree,
   context: {
     queryClient,
-    auth: ({} as IAuthContext),
+    auth: undefined!,
   },
   defaultPreload: 'intent',
   defaultPreloadStaleTime: 0,

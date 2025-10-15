@@ -50,6 +50,8 @@ export function LoginVerify({ token }: LoginVerifyProps) {
             to: '/dashboard',
             replace: true,
           })
+
+          return null
         })
         .catch(onError)
     },
