@@ -41,6 +41,15 @@ class Docs {
       `${this.basePath}/openapi`,
       openAPIRouteHandler(this.app, {
         documentation: {
+          components: {
+            securitySchemes: {
+              bearerAuth: {
+                type: 'http',
+                scheme: 'bearer',
+                bearerFormat: 'JWT',
+              },
+            },
+          },
           info: {
             title: 'Wiyora Technology',
             version: version(),

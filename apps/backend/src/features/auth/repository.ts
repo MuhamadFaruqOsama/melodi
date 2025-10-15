@@ -1,3 +1,4 @@
+import type { AuthMe } from '@wiyora/shared/types/auth'
 import type { Selectable } from 'kysely'
 import type { VerificationPayload } from './types'
 import type { Users } from '@/types/database'
@@ -7,6 +8,28 @@ import redis from '@/libs/redis'
 
 export async function getByEmail(email: string): Promise<Selectable<Users> | undefined> {
   return database().selectFrom('users').selectAll().where('email', '=', email).executeTakeFirst()
+}
+
+export async function getById(id: number): Promise<Selectable<Users> | undefined> {
+  return database().selectFrom('users').selectAll().where('id', '=', id).executeTakeFirst()
+}
+
+export async function getByIdCache(id: number): Promise<AuthMe | undefined> {
+  const key = REDIS_KEYS.AUTH_USERS
+  const userId = `${id}`
+
+  const cached = await redis().hget(key, userId)
+  if (cached) {
+    return JSON.parse(cached) as AuthMe
+  }
+
+  const user = await database().selectFrom('users').select(['id', 'name', 'email', 'avatar']).where('id', '=', id).executeTakeFirst()
+  if (user) {
+    await redis().hset(key, userId, JSON.stringify(user))
+    await redis().hexpire(key, 300, 'FIELDS', 1, userId)
+  }
+
+  return user
 }
 
 export async function updateLastSignIn(userId: number, avatar: string): Promise<void> {
