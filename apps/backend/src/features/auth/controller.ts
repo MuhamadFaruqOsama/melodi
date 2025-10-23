@@ -12,7 +12,7 @@ import { getEmailDomain } from '@/utils/auth'
 import { getRandomState, nanoid } from '@/utils/random'
 import { response } from '@/utils/response'
 import Google from './google'
-import { blacklistToken, getByEmail, getVerification, setVerification, updateLastSignIn } from './repository'
+import { blacklistToken, getByEmail, getPermissionByUserId, getVerification, setVerification, updateLastSignIn } from './repository'
 
 export function googleRedirect(c: Context) {
   const state = getRandomState()
@@ -85,6 +85,7 @@ export async function googleCallback(c: Context) {
       throw new Error('Cannot find your account, please contact the administrator.')
     }
 
+    const permissions = await getPermissionByUserId(user.id)
     await updateLastSignIn(user.id, auth.user.picture)
 
     const now = new Date()
@@ -110,6 +111,7 @@ export async function googleCallback(c: Context) {
           email: user.email,
           name: user.name,
           avatar: user.avatar,
+          permissions,
         },
       },
     })

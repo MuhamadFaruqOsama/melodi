@@ -6,38 +6,38 @@ export async function up(db: Kysely<any>): Promise<void> {
     await trx.schema
       .createTable('permissions')
       .addColumn('id', 'bigint', col => col.primaryKey().unsigned())
-      .addColumn('slug', 'varchar(16)', col => col.unique())
+      .addColumn('slug', 'varchar(32)', col => col.unique().notNull())
       .addColumn('created_at', 'datetime', col => col.defaultTo(sql`now()`).notNull())
       .execute()
 
     await trx.schema
       .createTable('roles')
       .addColumn('id', 'bigint', col => col.primaryKey().unsigned())
-      .addColumn('slug', 'varchar(16)', col => col.unique())
+      .addColumn('slug', 'varchar(16)', col => col.unique().notNull())
       .addColumn('created_at', 'datetime', col => col.defaultTo(sql`now()`).notNull())
       .execute()
 
     await trx.schema
       .createTable('user_roles')
       .addColumn('id', 'bigint', col => col.primaryKey().unsigned())
-      .addColumn('role_id', 'bigint', col => col.unsigned().references('roles.id').onDelete('cascade'))
-      .addColumn('user_id', 'bigint', col => col.unsigned().references('users.id').onDelete('cascade'))
+      .addColumn('role_id', 'bigint', col => col.unsigned().notNull().references('roles.id').onDelete('cascade'))
+      .addColumn('user_id', 'bigint', col => col.unsigned().notNull().references('users.id').onDelete('cascade'))
       .addColumn('created_at', 'datetime', col => col.defaultTo(sql`now()`).notNull())
       .execute()
 
     await trx.schema
       .createTable('user_permissions')
       .addColumn('id', 'bigint', col => col.primaryKey().unsigned())
-      .addColumn('permission_id', 'bigint', col => col.unsigned().references('permissions.id').onDelete('cascade'))
-      .addColumn('user_id', 'bigint', col => col.unsigned().references('users.id').onDelete('cascade'))
+      .addColumn('permission_id', 'bigint', col => col.unsigned().notNull().references('permissions.id').onDelete('cascade'))
+      .addColumn('user_id', 'bigint', col => col.unsigned().notNull().references('users.id').onDelete('cascade'))
       .addColumn('created_at', 'datetime', col => col.defaultTo(sql`now()`).notNull())
       .execute()
 
     await trx.schema
       .createTable('role_permissions')
       .addColumn('id', 'bigint', col => col.primaryKey().unsigned())
-      .addColumn('role_id', 'bigint', col => col.unsigned().references('roles.id').onDelete('cascade'))
-      .addColumn('permission_id', 'bigint', col => col.unsigned().references('permissions.id').onDelete('cascade'))
+      .addColumn('role_id', 'bigint', col => col.unsigned().notNull().references('roles.id').onDelete('cascade'))
+      .addColumn('permission_id', 'bigint', col => col.unsigned().notNull().references('permissions.id').onDelete('cascade'))
       .addColumn('created_at', 'datetime', col => col.defaultTo(sql`now()`).notNull())
       .execute()
   })

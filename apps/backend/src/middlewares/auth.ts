@@ -3,7 +3,7 @@ import type { Context, MiddlewareHandler, Next } from 'hono'
 import { createMiddleware } from 'hono/factory'
 import { verify } from 'hono/jwt'
 import status from 'http-status'
-import { getByIdCache, isTokenBlacklisted } from '@/features/auth/repository'
+import { getMeByIdCache, isTokenBlacklisted } from '@/features/auth/repository'
 import config from '@/libs/config'
 import { ApiError } from '@/libs/error'
 
@@ -33,8 +33,7 @@ function auth(): MiddlewareHandler<AuthMiddleware> {
 
     try {
       const payload = await verify(token, AUTH_JWT_SECRET)
-
-      if (!payload || typeof payload.sub !== 'number') {
+      if (!payload || typeof payload.sub !== 'string' || BigInt(payload.sub) <= 0n) {
         throw new Error('Token verification failed')
       }
 
@@ -44,7 +43,7 @@ function auth(): MiddlewareHandler<AuthMiddleware> {
       }
 
       const userId = payload.sub
-      const user = await getByIdCache(userId)
+      const user = await getMeByIdCache(BigInt(userId))
       if (!user) {
         throw new Error('User not found')
       }

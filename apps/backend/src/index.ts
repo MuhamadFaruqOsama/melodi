@@ -12,6 +12,11 @@ import version, { initVersion } from './libs/version'
 import { Server } from './server'
 import './utils/zod'
 
+// eslint-disable-next-line no-extend-native
+BigInt.prototype.toJSON = function () {
+  return this.toString()
+}
+
 logger.info('Parsing environment variables...')
 initConfig()
 initVersion()

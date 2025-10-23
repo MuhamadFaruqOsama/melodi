@@ -3,22 +3,61 @@
  * Please do not edit it manually.
  */
 
+import type { Permission } from "@wiyora/shared/constants/auth";
 import type { ColumnType } from "kysely";
 
 export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   ? ColumnType<S, I | undefined, U>
   : ColumnType<T, T | undefined, T>;
 
+export interface Permissions {
+  created_at: Generated<Date>;
+  id: bigint;
+  slug: Permission;
+}
+
+export interface RolePermissions {
+  created_at: Generated<Date>;
+  id: bigint;
+  permission_id: bigint;
+  role_id: bigint;
+}
+
+export interface Roles {
+  created_at: Generated<Date>;
+  id: bigint;
+  slug: string;
+}
+
+export interface UserPermissions {
+  created_at: Generated<Date>;
+  id: bigint;
+  permission_id: bigint;
+  user_id: bigint;
+}
+
+export interface UserRoles {
+  created_at: Generated<Date>;
+  id: bigint;
+  role_id: bigint;
+  user_id: bigint;
+}
+
 export interface Users {
   avatar: string | null;
   created_at: Generated<Date>;
   email: string;
-  id: Generated<number>;
+  id: bigint;
   last_logged_in: Date | null;
   name: string;
   updated_at: Date | null;
 }
 
 export interface DB {
+  permissions: Permissions;
+  role_permissions: RolePermissions;
+  roles: Roles;
+  user_permissions: UserPermissions;
+  user_roles: UserRoles;
   users: Users;
 }

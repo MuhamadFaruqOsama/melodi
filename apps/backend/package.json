@@ -7,7 +7,7 @@
     "lint": "eslint --cache --concurrency=auto --fix .",
     "start": "bun run dist/index.js",
     "types": "tsc --noEmit",
-    "type-gen": "bunx --bun kysely-codegen --config-file kysely-gen.config.ts",
+    "type-gen": "bunx --bun kysely-codegen --config-file kysely-gen.config.ts && bun kysely-gen.cleanup.ts",
     "migrate:down": "bunx --bun kysely migrate down",
     "migrate:latest": "bunx --bun kysely migrate latest",
     "migrate:list": "bunx --bun kysely migrate list",

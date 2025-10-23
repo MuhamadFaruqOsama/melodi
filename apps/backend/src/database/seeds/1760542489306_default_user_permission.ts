@@ -1,4 +1,5 @@
 import type { Kysely } from 'kysely'
+import { PERMISSION } from '@wiyora/shared/constants/auth'
 import { snowflake } from '@/utils/unique'
 
 export async function seed(db: Kysely<any>): Promise<void> {
@@ -7,7 +8,7 @@ export async function seed(db: Kysely<any>): Promise<void> {
       {
         id: 1430559779780038656n,
         name: 'Muhamad Rizal Arfiyan',
-        email: 'rizal.arfiyan.23@gmail.comm',
+        email: 'rizal.arfiyan.23@gmail.com',
       },
       {
         id: 1430559779784232961n,
@@ -18,7 +19,7 @@ export async function seed(db: Kysely<any>): Promise<void> {
 
     const permission = {
       id: 1430559779784232962n,
-      slug: 'super_admin',
+      slug: PERMISSION.SUPER_ADMIN,
     }
 
     const userPermissions = users.map(({ id }) => ({

@@ -7,12 +7,13 @@
     "access": "public"
   },
   "exports": {
+    "./constants/*": "./src/constants/*.ts",
     "./types/*": "./src/types/*.ts",
     "./schema/*": "./src/schema/*.ts"
   },
   "scripts": {
-    "build": "tsc --build",
-    "dev": "tsc --build --watch --preserveWatchOutput",
+    "build": "tsc --build && tsc-alias",
+    "dev": "concurrently --kill-others \"tsc --build --watch --preserveWatchOutput\" \"tsc-alias -w\"",
     "types": "tsc --noEmit",
     "lint": "eslint --cache --concurrency=auto --fix ."
   },
@@ -23,6 +24,8 @@
   "devDependencies": {
     "@wiyora/eslint-config": "workspace:*",
     "@wiyora/typescript-config": "workspace:*",
-    "eslint": "^9.37.0"
+    "concurrently": "^9.2.1",
+    "eslint": "^9.37.0",
+    "tsc-alias": "^1.8.16"
   }
 }

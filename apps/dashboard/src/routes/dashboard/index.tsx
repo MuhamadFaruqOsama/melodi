@@ -8,7 +8,7 @@ export const Route = createFileRoute('/dashboard/')({
 })
 
 function RouteComponent() {
-  const { logout } = useAuth()
+  const { logout, user } = useAuth()
   const router = useRouter()
 
   const onLogout = async () => {
@@ -26,6 +26,9 @@ function RouteComponent() {
         <Button onClick={onLogout}>
           Logout
         </Button>
+      </div>
+      <div>
+        <pre><code>{JSON.stringify(user, null, 2)}</code></pre>
       </div>
     </div>
   )

@@ -1,10 +1,12 @@
 import type { JWTPayload } from 'hono/utils/jwt/types'
+import type { Permission } from '../constants/auth'
 
 export interface AuthMe {
-  id: number
+  id: bigint
   name: string
   email: string
   avatar: string | null
+  permissions: Permission[]
 }
 
 export interface AuthVerify {
@@ -13,7 +15,7 @@ export interface AuthVerify {
 }
 
 export interface AuthJwtPayload extends JWTPayload {
-  sub: number
+  sub: bigint
   email: string
   exp: number
   iat: number

@@ -20,6 +20,14 @@ export function initDB(skipLogger = false) {
       connectTimeout: conf.DB_CONNECT_TIMEOUT,
       idleTimeout: conf.DB_IDLE_TIMEOUT,
       timezone: conf.DB_TIMEZONE,
+      typeCast: (field, next) => {
+        if (field.type === 'LONGLONG' && field.length === 20) {
+          const value = field.string()
+          return value === null ? null : BigInt(value)
+        }
+
+        return next()
+      },
     }),
   })
 
