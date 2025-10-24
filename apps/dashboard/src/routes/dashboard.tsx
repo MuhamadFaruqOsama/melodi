@@ -1,5 +1,6 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 import { toast } from 'sonner'
+import { Layout } from '@/features/dashboard/layout'
 
 export const Route = createFileRoute('/dashboard')({
   beforeLoad: ({ context, location }) => {
@@ -14,5 +15,5 @@ export const Route = createFileRoute('/dashboard')({
       })
     }
   },
-  component: () => <Outlet />,
+  component: Layout,
 })

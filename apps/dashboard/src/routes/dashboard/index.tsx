@@ -20,7 +20,7 @@ function RouteComponent() {
   }
 
   return (
-    <div className="flex items-center justify-center flex-col gap-2 h-full w-full min-h-screen">
+    <div>
       <h1 className="text-3xl font-bold">Dashboard Page</h1>
       <div className="flex gap-3">
         <Button onClick={onLogout}>
