@@ -13,6 +13,7 @@ import { Logo } from '@wiyora/ui/components/logo'
 import { useMediaQuery } from '@wiyora/ui/hooks/use-media-query'
 import { cn } from '@wiyora/ui/lib/utils'
 import { APP_NAME } from '@/constants/app'
+import { useLogout } from '../../hooks/use-logout'
 import { Menu } from './menu'
 
 interface SidebarProps {
@@ -20,6 +21,8 @@ interface SidebarProps {
 }
 
 export function Sidebar({ className }: SidebarProps) {
+  const logout = useLogout()
+
   return (
     <div className={cn('relative flex h-full flex-col gap-4 overflow-y-auto px-3 py-4 border-r dark:shadow-zinc-800', className)}>
       <Button
@@ -36,7 +39,7 @@ export function Sidebar({ className }: SidebarProps) {
       <div className="flex-1">
         <Menu />
       </div>
-      <Button variant="outline" size="lg">
+      <Button variant="outline" size="lg" onClick={logout}>
         <IconLogout className="size-5" />
         Sign Out
       </Button>

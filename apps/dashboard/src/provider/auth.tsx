@@ -14,31 +14,40 @@ import { hasOverlap } from '@/utils/comparison'
 
 const [BaseAuthProvider, useAuth] = safeContext<IAuthContext>('Auth Provider component was not found in tree')
 
+interface AuthState {
+  user: AuthMe
+  permissions: Set<Permission>
+}
+
 function AuthProvider({ children }: React.PropsWithChildren) {
   const hasTokenRef = useRef(() => localStorage.getItem(KEY_ACCESS_TOKEN) !== null)
-  const permissionRef = useRef<Set<Permission>>(new Set())
 
   const [isLoading, setIsLoading] = useState(true)
-  const [user, setUser] = useState<AuthMe | undefined>()
+  const [user, setUser] = useState<AuthState | undefined>()
 
   const login = useCallback((user: AuthMe, token?: string) => {
     if (token) {
       localStorage.setItem(KEY_ACCESS_TOKEN, token)
     }
-    setUser(user)
-    permissionRef.current = new Set(user.permissions)
+    setUser({
+      user,
+      permissions: new Set(user.permissions),
+    })
   }, [])
 
   const internalLogout = useCallback(() => {
     localStorage.removeItem(KEY_ACCESS_TOKEN)
     setUser(undefined)
-    permissionRef.current.clear()
   }, [])
 
   const fetchUser = useCallback(async () => {
     try {
       const response = await axios.get<BaseResponse<AuthMe>>('/auth/me')
-      setUser(response.data.data)
+      const data = response.data.data
+      setUser({
+        user: data,
+        permissions: new Set(data.permissions),
+      })
     }
     catch {
       internalLogout()
@@ -76,7 +85,7 @@ function AuthProvider({ children }: React.PropsWithChildren) {
       return false
     }
 
-    return hasOverlap(permissionRef.current, permissions)
+    return hasOverlap(user.permissions, permissions)
   }, [user])
 
   const menuPermission = useCallback((data: MenuData): boolean => {
@@ -89,7 +98,7 @@ function AuthProvider({ children }: React.PropsWithChildren) {
       return true
     }
 
-    return hasOverlap(permissionRef.current, permissions)
+    return hasOverlap(user.permissions, permissions)
   }, [user])
 
   if (isLoading) {
@@ -97,7 +106,7 @@ function AuthProvider({ children }: React.PropsWithChildren) {
   }
 
   return (
-    <BaseAuthProvider value={{ isLoggedIn: !!user, user, login, logout, hasPermission, menuPermission }}>
+    <BaseAuthProvider value={{ isLoggedIn: !!user?.user, user: user?.user, login, logout, hasPermission, menuPermission }}>
       {children}
     </BaseAuthProvider>
   )

@@ -17,10 +17,12 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@wiyora/ui/components/base/tooltip'
+import { useLogout } from '@/features/dashboard/hooks/use-logout'
 import { useAuth } from '@/provider/auth'
 import { getInitialName } from '@/utils/general'
 
 export function UserNav() {
+  const logout = useLogout()
   const { user } = useAuth()
   if (!user) {
     return null
@@ -58,16 +60,16 @@ export function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem className="hover:cursor-pointer" asChild>
-            <Link to="/dashboard" className="flex items-center">
-              <IconLayoutDashboard className="size-4 mr-3 text-muted-foreground" />
+          <DropdownMenuItem asChild>
+            <Link to="/dashboard" className="flex items-center cursor-pointer">
+              <IconLayoutDashboard className="size-4 text-muted-foreground" />
               Dashboard
             </Link>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="hover:cursor-pointer" onClick={() => {}}>
-          <IconLogout className="size-4 mr-3 text-muted-foreground" />
+        <DropdownMenuItem onClick={logout} className="cursor-pointer">
+          <IconLogout className="size-4 text-muted-foreground" />
           Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>
