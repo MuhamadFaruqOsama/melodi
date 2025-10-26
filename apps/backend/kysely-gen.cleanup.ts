@@ -15,4 +15,4 @@ const fileContent = readFileSync(OUTPUT_FILE, 'utf-8')
 const cleanedContent = clean(fileContent)
 writeFileSync(OUTPUT_FILE, cleanedContent)
 
-console.log('Cleanup completed.')
+console.info('Cleanup completed.')

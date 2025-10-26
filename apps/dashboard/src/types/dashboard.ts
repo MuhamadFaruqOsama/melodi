@@ -24,3 +24,22 @@ export interface MenuGroup {
 }
 
 export type MenuData = Menu | Menu[] | MenuItem | MenuItem[]
+
+export interface BaseStateMenu {
+  hasAccess: boolean
+  isActive: boolean
+}
+
+export type StateMenuItem = MenuItem & BaseStateMenu
+
+export type StateMenuOnly = MenuOnly & BaseStateMenu
+
+export interface StateMenuHasChild extends Omit<MenuHasChild, 'items'>, BaseStateMenu {
+  items: StateMenuItem[]
+}
+
+export type StateMenu = StateMenuHasChild | StateMenuOnly
+
+export interface StateMenuGroup extends Omit<MenuGroup, 'menus'>, Pick<BaseStateMenu, 'hasAccess'> {
+  menus: StateMenu[]
+}
