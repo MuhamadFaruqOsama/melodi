@@ -3,9 +3,10 @@ import { IconChevronDown } from '@tabler/icons-react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@wiyora/ui/components/base/collapsible'
 import { cn } from '@wiyora/ui/lib/utils'
-import { useMemo, useState } from 'react'
+import { memo, useMemo } from 'react'
 import { MENU } from '@/constants/dashboard'
 import { getMenu } from '@/features/dashboard/utils/menu'
+import useSyncState from '@/hooks/use-sync-state'
 import { useAuth } from '@/provider/auth'
 
 const menuStyles = {
@@ -15,7 +16,7 @@ const menuStyles = {
 
 type MenuItemProps = Pick<StateMenuOnly, 'label' | 'icon'>
 
-export function MenuItem({ label, icon: Icon }: MenuItemProps) {
+export const MenuItem = memo(({ label, icon: Icon }: MenuItemProps) => {
   return (
     <div className="flex items-center">
       <span className="flex items-center justify-center size-8 rounded-md bg-accent border border-primary/20 text-primary">
@@ -24,9 +25,9 @@ export function MenuItem({ label, icon: Icon }: MenuItemProps) {
       <span className="ml-3">{label}</span>
     </div>
   )
-}
+})
 
-export function MenuOnly({ link, isActive, hasAccess, ...menuItem }: StateMenuOnly) {
+export const MenuOnly = memo(({ link, isActive, hasAccess, ...menuItem }: StateMenuOnly) => {
   return (
     <Link
       to={link}
@@ -35,10 +36,10 @@ export function MenuOnly({ link, isActive, hasAccess, ...menuItem }: StateMenuOn
       <MenuItem {...menuItem} />
     </Link>
   )
-}
+})
 
-export function MenuHasChild({ isActive, items, ...menuItem }: StateMenuHasChild) {
-  const [isOpen, setIsOpen] = useState(isActive)
+export const MenuHasChild = memo(({ isActive, items, ...menuItem }: StateMenuHasChild) => {
+  const [isOpen, setIsOpen] = useSyncState(isActive)
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -75,9 +76,9 @@ export function MenuHasChild({ isActive, items, ...menuItem }: StateMenuHasChild
       </CollapsibleContent>
     </Collapsible>
   )
-}
+})
 
-export function Menu() {
+export const Menu = memo(() => {
   const { user } = useAuth()
   const { location } = useRouterState()
 
@@ -111,4 +112,4 @@ export function Menu() {
       </div>
     )
   })
-}
+})
