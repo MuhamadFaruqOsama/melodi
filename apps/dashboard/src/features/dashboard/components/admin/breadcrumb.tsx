@@ -66,6 +66,15 @@ interface BreadcrumbData {
   pathname: string
 }
 
+function isSameLastPath(list: BreadcrumbData[]) {
+  if (list.length < 2) {
+    return false
+  }
+
+  const [parent, last] = list.slice(-2)
+  return last.pathname === `${parent.pathname}/`
+}
+
 export function Breadcrumb() {
   const isMobile = useMediaQuery('(max-width: 1023px)')
   const matches = useMatches()
@@ -85,8 +94,8 @@ export function Breadcrumb() {
       }
     })
 
-    if (list.length >= 3 && list[2].pathname === '/dashboard/') {
-      list.splice(2, 1)
+    if (isSameLastPath(list)) {
+      list.splice(list.length - 1, 1)
     }
 
     if (list.length > 3 && isMobile) {

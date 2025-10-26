@@ -9,11 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
+import { Route as DashboardUserRouteRouteImport } from './routes/dashboard/user/route'
+import { Route as DashboardRoleRouteRouteImport } from './routes/dashboard/role/route'
+import { Route as DashboardProjectRouteRouteImport } from './routes/dashboard/project/route'
+import { Route as DashboardPageRouteRouteImport } from './routes/dashboard/page/route'
+import { Route as DashboardImageRouteRouteImport } from './routes/dashboard/image/route'
+import { Route as DashboardHomepageRouteRouteImport } from './routes/dashboard/homepage/route'
+import { Route as DashboardConfigurationRouteRouteImport } from './routes/dashboard/configuration/route'
+import { Route as DashboardCommentRouteRouteImport } from './routes/dashboard/comment/route'
+import { Route as DashboardCategoryRouteRouteImport } from './routes/dashboard/category/route'
+import { Route as DashboardBlogRouteRouteImport } from './routes/dashboard/blog/route'
 import { Route as DashboardUserIndexRouteImport } from './routes/dashboard/user/index'
 import { Route as DashboardRoleIndexRouteImport } from './routes/dashboard/role/index'
 import { Route as DashboardProjectIndexRouteImport } from './routes/dashboard/project/index'
@@ -26,13 +36,13 @@ import { Route as DashboardCategoryIndexRouteImport } from './routes/dashboard/c
 import { Route as DashboardBlogIndexRouteImport } from './routes/dashboard/blog/index'
 import { Route as DashboardConfigurationMenuRouteImport } from './routes/dashboard/configuration/menu'
 
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRouteRoute = DashboardRouteRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -43,87 +53,148 @@ const IndexRoute = IndexRouteImport.update({
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => DashboardRoute,
+  getParentRoute: () => DashboardRouteRoute,
 } as any)
 const AuthLoginRoute = AuthLoginRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => AuthRoute,
 } as any)
+const DashboardUserRouteRoute = DashboardUserRouteRouteImport.update({
+  id: '/user',
+  path: '/user',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardRoleRouteRoute = DashboardRoleRouteRouteImport.update({
+  id: '/role',
+  path: '/role',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardProjectRouteRoute = DashboardProjectRouteRouteImport.update({
+  id: '/project',
+  path: '/project',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardPageRouteRoute = DashboardPageRouteRouteImport.update({
+  id: '/page',
+  path: '/page',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardImageRouteRoute = DashboardImageRouteRouteImport.update({
+  id: '/image',
+  path: '/image',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardHomepageRouteRoute = DashboardHomepageRouteRouteImport.update({
+  id: '/homepage',
+  path: '/homepage',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardConfigurationRouteRoute =
+  DashboardConfigurationRouteRouteImport.update({
+    id: '/configuration',
+    path: '/configuration',
+    getParentRoute: () => DashboardRouteRoute,
+  } as any)
+const DashboardCommentRouteRoute = DashboardCommentRouteRouteImport.update({
+  id: '/comment',
+  path: '/comment',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardCategoryRouteRoute = DashboardCategoryRouteRouteImport.update({
+  id: '/category',
+  path: '/category',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardBlogRouteRoute = DashboardBlogRouteRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
 const DashboardUserIndexRoute = DashboardUserIndexRouteImport.update({
-  id: '/user/',
-  path: '/user/',
-  getParentRoute: () => DashboardRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardUserRouteRoute,
 } as any)
 const DashboardRoleIndexRoute = DashboardRoleIndexRouteImport.update({
-  id: '/role/',
-  path: '/role/',
-  getParentRoute: () => DashboardRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoleRouteRoute,
 } as any)
 const DashboardProjectIndexRoute = DashboardProjectIndexRouteImport.update({
-  id: '/project/',
-  path: '/project/',
-  getParentRoute: () => DashboardRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardProjectRouteRoute,
 } as any)
 const DashboardPageIndexRoute = DashboardPageIndexRouteImport.update({
-  id: '/page/',
-  path: '/page/',
-  getParentRoute: () => DashboardRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardPageRouteRoute,
 } as any)
 const DashboardImageIndexRoute = DashboardImageIndexRouteImport.update({
-  id: '/image/',
-  path: '/image/',
-  getParentRoute: () => DashboardRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardImageRouteRoute,
 } as any)
 const DashboardHomepageIndexRoute = DashboardHomepageIndexRouteImport.update({
-  id: '/homepage/',
-  path: '/homepage/',
-  getParentRoute: () => DashboardRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardHomepageRouteRoute,
 } as any)
 const DashboardConfigurationIndexRoute =
   DashboardConfigurationIndexRouteImport.update({
-    id: '/configuration/',
-    path: '/configuration/',
-    getParentRoute: () => DashboardRoute,
+    id: '/',
+    path: '/',
+    getParentRoute: () => DashboardConfigurationRouteRoute,
   } as any)
 const DashboardCommentIndexRoute = DashboardCommentIndexRouteImport.update({
-  id: '/comment/',
-  path: '/comment/',
-  getParentRoute: () => DashboardRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardCommentRouteRoute,
 } as any)
 const DashboardCategoryIndexRoute = DashboardCategoryIndexRouteImport.update({
-  id: '/category/',
-  path: '/category/',
-  getParentRoute: () => DashboardRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardCategoryRouteRoute,
 } as any)
 const DashboardBlogIndexRoute = DashboardBlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => DashboardRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardBlogRouteRoute,
 } as any)
 const DashboardConfigurationMenuRoute =
   DashboardConfigurationMenuRouteImport.update({
-    id: '/configuration/menu',
-    path: '/configuration/menu',
-    getParentRoute: () => DashboardRoute,
+    id: '/menu',
+    path: '/menu',
+    getParentRoute: () => DashboardConfigurationRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRouteWithChildren
+  '/dashboard': typeof DashboardRouteRouteWithChildren
+  '/dashboard/blog': typeof DashboardBlogRouteRouteWithChildren
+  '/dashboard/category': typeof DashboardCategoryRouteRouteWithChildren
+  '/dashboard/comment': typeof DashboardCommentRouteRouteWithChildren
+  '/dashboard/configuration': typeof DashboardConfigurationRouteRouteWithChildren
+  '/dashboard/homepage': typeof DashboardHomepageRouteRouteWithChildren
+  '/dashboard/image': typeof DashboardImageRouteRouteWithChildren
+  '/dashboard/page': typeof DashboardPageRouteRouteWithChildren
+  '/dashboard/project': typeof DashboardProjectRouteRouteWithChildren
+  '/dashboard/role': typeof DashboardRoleRouteRouteWithChildren
+  '/dashboard/user': typeof DashboardUserRouteRouteWithChildren
   '/login': typeof AuthLoginRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dashboard/configuration/menu': typeof DashboardConfigurationMenuRoute
-  '/dashboard/blog': typeof DashboardBlogIndexRoute
-  '/dashboard/category': typeof DashboardCategoryIndexRoute
-  '/dashboard/comment': typeof DashboardCommentIndexRoute
-  '/dashboard/configuration': typeof DashboardConfigurationIndexRoute
-  '/dashboard/homepage': typeof DashboardHomepageIndexRoute
-  '/dashboard/image': typeof DashboardImageIndexRoute
-  '/dashboard/page': typeof DashboardPageIndexRoute
-  '/dashboard/project': typeof DashboardProjectIndexRoute
-  '/dashboard/role': typeof DashboardRoleIndexRoute
-  '/dashboard/user': typeof DashboardUserIndexRoute
+  '/dashboard/blog/': typeof DashboardBlogIndexRoute
+  '/dashboard/category/': typeof DashboardCategoryIndexRoute
+  '/dashboard/comment/': typeof DashboardCommentIndexRoute
+  '/dashboard/configuration/': typeof DashboardConfigurationIndexRoute
+  '/dashboard/homepage/': typeof DashboardHomepageIndexRoute
+  '/dashboard/image/': typeof DashboardImageIndexRoute
+  '/dashboard/page/': typeof DashboardPageIndexRoute
+  '/dashboard/project/': typeof DashboardProjectIndexRoute
+  '/dashboard/role/': typeof DashboardRoleIndexRoute
+  '/dashboard/user/': typeof DashboardUserIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -144,8 +215,18 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/_auth': typeof AuthRouteWithChildren
-  '/dashboard': typeof DashboardRouteWithChildren
+  '/dashboard/blog': typeof DashboardBlogRouteRouteWithChildren
+  '/dashboard/category': typeof DashboardCategoryRouteRouteWithChildren
+  '/dashboard/comment': typeof DashboardCommentRouteRouteWithChildren
+  '/dashboard/configuration': typeof DashboardConfigurationRouteRouteWithChildren
+  '/dashboard/homepage': typeof DashboardHomepageRouteRouteWithChildren
+  '/dashboard/image': typeof DashboardImageRouteRouteWithChildren
+  '/dashboard/page': typeof DashboardPageRouteRouteWithChildren
+  '/dashboard/project': typeof DashboardProjectRouteRouteWithChildren
+  '/dashboard/role': typeof DashboardRoleRouteRouteWithChildren
+  '/dashboard/user': typeof DashboardUserRouteRouteWithChildren
   '/_auth/login': typeof AuthLoginRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/dashboard/configuration/menu': typeof DashboardConfigurationMenuRoute
@@ -165,9 +246,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/dashboard'
-    | '/login'
-    | '/dashboard/'
-    | '/dashboard/configuration/menu'
     | '/dashboard/blog'
     | '/dashboard/category'
     | '/dashboard/comment'
@@ -178,6 +256,19 @@ export interface FileRouteTypes {
     | '/dashboard/project'
     | '/dashboard/role'
     | '/dashboard/user'
+    | '/login'
+    | '/dashboard/'
+    | '/dashboard/configuration/menu'
+    | '/dashboard/blog/'
+    | '/dashboard/category/'
+    | '/dashboard/comment/'
+    | '/dashboard/configuration/'
+    | '/dashboard/homepage/'
+    | '/dashboard/image/'
+    | '/dashboard/page/'
+    | '/dashboard/project/'
+    | '/dashboard/role/'
+    | '/dashboard/user/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -197,8 +288,18 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/_auth'
     | '/dashboard'
+    | '/_auth'
+    | '/dashboard/blog'
+    | '/dashboard/category'
+    | '/dashboard/comment'
+    | '/dashboard/configuration'
+    | '/dashboard/homepage'
+    | '/dashboard/image'
+    | '/dashboard/page'
+    | '/dashboard/project'
+    | '/dashboard/role'
+    | '/dashboard/user'
     | '/_auth/login'
     | '/dashboard/'
     | '/dashboard/configuration/menu'
@@ -216,24 +317,24 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
-  DashboardRoute: typeof DashboardRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_auth': {
       id: '/_auth'
       path: ''
       fullPath: ''
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -248,7 +349,7 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardRouteRoute
     }
     '/_auth/login': {
       id: '/_auth/login'
@@ -257,85 +358,313 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/dashboard/user/': {
-      id: '/dashboard/user/'
+    '/dashboard/user': {
+      id: '/dashboard/user'
       path: '/user'
       fullPath: '/dashboard/user'
+      preLoaderRoute: typeof DashboardUserRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/role': {
+      id: '/dashboard/role'
+      path: '/role'
+      fullPath: '/dashboard/role'
+      preLoaderRoute: typeof DashboardRoleRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/project': {
+      id: '/dashboard/project'
+      path: '/project'
+      fullPath: '/dashboard/project'
+      preLoaderRoute: typeof DashboardProjectRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/page': {
+      id: '/dashboard/page'
+      path: '/page'
+      fullPath: '/dashboard/page'
+      preLoaderRoute: typeof DashboardPageRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/image': {
+      id: '/dashboard/image'
+      path: '/image'
+      fullPath: '/dashboard/image'
+      preLoaderRoute: typeof DashboardImageRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/homepage': {
+      id: '/dashboard/homepage'
+      path: '/homepage'
+      fullPath: '/dashboard/homepage'
+      preLoaderRoute: typeof DashboardHomepageRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/configuration': {
+      id: '/dashboard/configuration'
+      path: '/configuration'
+      fullPath: '/dashboard/configuration'
+      preLoaderRoute: typeof DashboardConfigurationRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/comment': {
+      id: '/dashboard/comment'
+      path: '/comment'
+      fullPath: '/dashboard/comment'
+      preLoaderRoute: typeof DashboardCommentRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/category': {
+      id: '/dashboard/category'
+      path: '/category'
+      fullPath: '/dashboard/category'
+      preLoaderRoute: typeof DashboardCategoryRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/blog': {
+      id: '/dashboard/blog'
+      path: '/blog'
+      fullPath: '/dashboard/blog'
+      preLoaderRoute: typeof DashboardBlogRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/user/': {
+      id: '/dashboard/user/'
+      path: '/'
+      fullPath: '/dashboard/user/'
       preLoaderRoute: typeof DashboardUserIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardUserRouteRoute
     }
     '/dashboard/role/': {
       id: '/dashboard/role/'
-      path: '/role'
-      fullPath: '/dashboard/role'
+      path: '/'
+      fullPath: '/dashboard/role/'
       preLoaderRoute: typeof DashboardRoleIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardRoleRouteRoute
     }
     '/dashboard/project/': {
       id: '/dashboard/project/'
-      path: '/project'
-      fullPath: '/dashboard/project'
+      path: '/'
+      fullPath: '/dashboard/project/'
       preLoaderRoute: typeof DashboardProjectIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardProjectRouteRoute
     }
     '/dashboard/page/': {
       id: '/dashboard/page/'
-      path: '/page'
-      fullPath: '/dashboard/page'
+      path: '/'
+      fullPath: '/dashboard/page/'
       preLoaderRoute: typeof DashboardPageIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardPageRouteRoute
     }
     '/dashboard/image/': {
       id: '/dashboard/image/'
-      path: '/image'
-      fullPath: '/dashboard/image'
+      path: '/'
+      fullPath: '/dashboard/image/'
       preLoaderRoute: typeof DashboardImageIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardImageRouteRoute
     }
     '/dashboard/homepage/': {
       id: '/dashboard/homepage/'
-      path: '/homepage'
-      fullPath: '/dashboard/homepage'
+      path: '/'
+      fullPath: '/dashboard/homepage/'
       preLoaderRoute: typeof DashboardHomepageIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardHomepageRouteRoute
     }
     '/dashboard/configuration/': {
       id: '/dashboard/configuration/'
-      path: '/configuration'
-      fullPath: '/dashboard/configuration'
+      path: '/'
+      fullPath: '/dashboard/configuration/'
       preLoaderRoute: typeof DashboardConfigurationIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardConfigurationRouteRoute
     }
     '/dashboard/comment/': {
       id: '/dashboard/comment/'
-      path: '/comment'
-      fullPath: '/dashboard/comment'
+      path: '/'
+      fullPath: '/dashboard/comment/'
       preLoaderRoute: typeof DashboardCommentIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardCommentRouteRoute
     }
     '/dashboard/category/': {
       id: '/dashboard/category/'
-      path: '/category'
-      fullPath: '/dashboard/category'
+      path: '/'
+      fullPath: '/dashboard/category/'
       preLoaderRoute: typeof DashboardCategoryIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardCategoryRouteRoute
     }
     '/dashboard/blog/': {
       id: '/dashboard/blog/'
-      path: '/blog'
-      fullPath: '/dashboard/blog'
+      path: '/'
+      fullPath: '/dashboard/blog/'
       preLoaderRoute: typeof DashboardBlogIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardBlogRouteRoute
     }
     '/dashboard/configuration/menu': {
       id: '/dashboard/configuration/menu'
-      path: '/configuration/menu'
+      path: '/menu'
       fullPath: '/dashboard/configuration/menu'
       preLoaderRoute: typeof DashboardConfigurationMenuRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof DashboardConfigurationRouteRoute
     }
   }
 }
+
+interface DashboardBlogRouteRouteChildren {
+  DashboardBlogIndexRoute: typeof DashboardBlogIndexRoute
+}
+
+const DashboardBlogRouteRouteChildren: DashboardBlogRouteRouteChildren = {
+  DashboardBlogIndexRoute: DashboardBlogIndexRoute,
+}
+
+const DashboardBlogRouteRouteWithChildren =
+  DashboardBlogRouteRoute._addFileChildren(DashboardBlogRouteRouteChildren)
+
+interface DashboardCategoryRouteRouteChildren {
+  DashboardCategoryIndexRoute: typeof DashboardCategoryIndexRoute
+}
+
+const DashboardCategoryRouteRouteChildren: DashboardCategoryRouteRouteChildren =
+  {
+    DashboardCategoryIndexRoute: DashboardCategoryIndexRoute,
+  }
+
+const DashboardCategoryRouteRouteWithChildren =
+  DashboardCategoryRouteRoute._addFileChildren(
+    DashboardCategoryRouteRouteChildren,
+  )
+
+interface DashboardCommentRouteRouteChildren {
+  DashboardCommentIndexRoute: typeof DashboardCommentIndexRoute
+}
+
+const DashboardCommentRouteRouteChildren: DashboardCommentRouteRouteChildren = {
+  DashboardCommentIndexRoute: DashboardCommentIndexRoute,
+}
+
+const DashboardCommentRouteRouteWithChildren =
+  DashboardCommentRouteRoute._addFileChildren(
+    DashboardCommentRouteRouteChildren,
+  )
+
+interface DashboardConfigurationRouteRouteChildren {
+  DashboardConfigurationMenuRoute: typeof DashboardConfigurationMenuRoute
+  DashboardConfigurationIndexRoute: typeof DashboardConfigurationIndexRoute
+}
+
+const DashboardConfigurationRouteRouteChildren: DashboardConfigurationRouteRouteChildren =
+  {
+    DashboardConfigurationMenuRoute: DashboardConfigurationMenuRoute,
+    DashboardConfigurationIndexRoute: DashboardConfigurationIndexRoute,
+  }
+
+const DashboardConfigurationRouteRouteWithChildren =
+  DashboardConfigurationRouteRoute._addFileChildren(
+    DashboardConfigurationRouteRouteChildren,
+  )
+
+interface DashboardHomepageRouteRouteChildren {
+  DashboardHomepageIndexRoute: typeof DashboardHomepageIndexRoute
+}
+
+const DashboardHomepageRouteRouteChildren: DashboardHomepageRouteRouteChildren =
+  {
+    DashboardHomepageIndexRoute: DashboardHomepageIndexRoute,
+  }
+
+const DashboardHomepageRouteRouteWithChildren =
+  DashboardHomepageRouteRoute._addFileChildren(
+    DashboardHomepageRouteRouteChildren,
+  )
+
+interface DashboardImageRouteRouteChildren {
+  DashboardImageIndexRoute: typeof DashboardImageIndexRoute
+}
+
+const DashboardImageRouteRouteChildren: DashboardImageRouteRouteChildren = {
+  DashboardImageIndexRoute: DashboardImageIndexRoute,
+}
+
+const DashboardImageRouteRouteWithChildren =
+  DashboardImageRouteRoute._addFileChildren(DashboardImageRouteRouteChildren)
+
+interface DashboardPageRouteRouteChildren {
+  DashboardPageIndexRoute: typeof DashboardPageIndexRoute
+}
+
+const DashboardPageRouteRouteChildren: DashboardPageRouteRouteChildren = {
+  DashboardPageIndexRoute: DashboardPageIndexRoute,
+}
+
+const DashboardPageRouteRouteWithChildren =
+  DashboardPageRouteRoute._addFileChildren(DashboardPageRouteRouteChildren)
+
+interface DashboardProjectRouteRouteChildren {
+  DashboardProjectIndexRoute: typeof DashboardProjectIndexRoute
+}
+
+const DashboardProjectRouteRouteChildren: DashboardProjectRouteRouteChildren = {
+  DashboardProjectIndexRoute: DashboardProjectIndexRoute,
+}
+
+const DashboardProjectRouteRouteWithChildren =
+  DashboardProjectRouteRoute._addFileChildren(
+    DashboardProjectRouteRouteChildren,
+  )
+
+interface DashboardRoleRouteRouteChildren {
+  DashboardRoleIndexRoute: typeof DashboardRoleIndexRoute
+}
+
+const DashboardRoleRouteRouteChildren: DashboardRoleRouteRouteChildren = {
+  DashboardRoleIndexRoute: DashboardRoleIndexRoute,
+}
+
+const DashboardRoleRouteRouteWithChildren =
+  DashboardRoleRouteRoute._addFileChildren(DashboardRoleRouteRouteChildren)
+
+interface DashboardUserRouteRouteChildren {
+  DashboardUserIndexRoute: typeof DashboardUserIndexRoute
+}
+
+const DashboardUserRouteRouteChildren: DashboardUserRouteRouteChildren = {
+  DashboardUserIndexRoute: DashboardUserIndexRoute,
+}
+
+const DashboardUserRouteRouteWithChildren =
+  DashboardUserRouteRoute._addFileChildren(DashboardUserRouteRouteChildren)
+
+interface DashboardRouteRouteChildren {
+  DashboardBlogRouteRoute: typeof DashboardBlogRouteRouteWithChildren
+  DashboardCategoryRouteRoute: typeof DashboardCategoryRouteRouteWithChildren
+  DashboardCommentRouteRoute: typeof DashboardCommentRouteRouteWithChildren
+  DashboardConfigurationRouteRoute: typeof DashboardConfigurationRouteRouteWithChildren
+  DashboardHomepageRouteRoute: typeof DashboardHomepageRouteRouteWithChildren
+  DashboardImageRouteRoute: typeof DashboardImageRouteRouteWithChildren
+  DashboardPageRouteRoute: typeof DashboardPageRouteRouteWithChildren
+  DashboardProjectRouteRoute: typeof DashboardProjectRouteRouteWithChildren
+  DashboardRoleRouteRoute: typeof DashboardRoleRouteRouteWithChildren
+  DashboardUserRouteRoute: typeof DashboardUserRouteRouteWithChildren
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
+  DashboardBlogRouteRoute: DashboardBlogRouteRouteWithChildren,
+  DashboardCategoryRouteRoute: DashboardCategoryRouteRouteWithChildren,
+  DashboardCommentRouteRoute: DashboardCommentRouteRouteWithChildren,
+  DashboardConfigurationRouteRoute:
+    DashboardConfigurationRouteRouteWithChildren,
+  DashboardHomepageRouteRoute: DashboardHomepageRouteRouteWithChildren,
+  DashboardImageRouteRoute: DashboardImageRouteRouteWithChildren,
+  DashboardPageRouteRoute: DashboardPageRouteRouteWithChildren,
+  DashboardProjectRouteRoute: DashboardProjectRouteRouteWithChildren,
+  DashboardRoleRouteRoute: DashboardRoleRouteRouteWithChildren,
+  DashboardUserRouteRoute: DashboardUserRouteRouteWithChildren,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
+  DashboardRouteRouteChildren,
+)
 
 interface AuthRouteChildren {
   AuthLoginRoute: typeof AuthLoginRoute
@@ -347,44 +676,10 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
-interface DashboardRouteChildren {
-  DashboardIndexRoute: typeof DashboardIndexRoute
-  DashboardConfigurationMenuRoute: typeof DashboardConfigurationMenuRoute
-  DashboardBlogIndexRoute: typeof DashboardBlogIndexRoute
-  DashboardCategoryIndexRoute: typeof DashboardCategoryIndexRoute
-  DashboardCommentIndexRoute: typeof DashboardCommentIndexRoute
-  DashboardConfigurationIndexRoute: typeof DashboardConfigurationIndexRoute
-  DashboardHomepageIndexRoute: typeof DashboardHomepageIndexRoute
-  DashboardImageIndexRoute: typeof DashboardImageIndexRoute
-  DashboardPageIndexRoute: typeof DashboardPageIndexRoute
-  DashboardProjectIndexRoute: typeof DashboardProjectIndexRoute
-  DashboardRoleIndexRoute: typeof DashboardRoleIndexRoute
-  DashboardUserIndexRoute: typeof DashboardUserIndexRoute
-}
-
-const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardIndexRoute: DashboardIndexRoute,
-  DashboardConfigurationMenuRoute: DashboardConfigurationMenuRoute,
-  DashboardBlogIndexRoute: DashboardBlogIndexRoute,
-  DashboardCategoryIndexRoute: DashboardCategoryIndexRoute,
-  DashboardCommentIndexRoute: DashboardCommentIndexRoute,
-  DashboardConfigurationIndexRoute: DashboardConfigurationIndexRoute,
-  DashboardHomepageIndexRoute: DashboardHomepageIndexRoute,
-  DashboardImageIndexRoute: DashboardImageIndexRoute,
-  DashboardPageIndexRoute: DashboardPageIndexRoute,
-  DashboardProjectIndexRoute: DashboardProjectIndexRoute,
-  DashboardRoleIndexRoute: DashboardRoleIndexRoute,
-  DashboardUserIndexRoute: DashboardUserIndexRoute,
-}
-
-const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
-  DashboardRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRouteRoute: DashboardRouteRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
-  DashboardRoute: DashboardRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
