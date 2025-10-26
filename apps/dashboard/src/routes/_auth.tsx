@@ -13,4 +13,7 @@ export const Route = createFileRoute('/_auth')({
     }
   },
   component: Layout,
+  staticData: {
+    title: 'Auth',
+  },
 })

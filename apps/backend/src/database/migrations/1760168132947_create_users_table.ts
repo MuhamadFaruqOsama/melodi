@@ -8,9 +8,9 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn('name', 'varchar(128)', col => col.notNull())
     .addColumn('email', 'varchar(128)', col => col.notNull().unique())
     .addColumn('avatar', 'varchar(128)')
-    .addColumn('last_logged_in', 'datetime')
-    .addColumn('created_at', 'datetime', col => col.defaultTo(sql`now()`).notNull())
-    .addColumn('updated_at', 'datetime')
+    .addColumn('last_logged_in', 'timestamp')
+    .addColumn('created_at', 'timestamp', col => col.defaultTo(sql`CURRENT_TIMESTAMP`).notNull())
+    .addColumn('updated_at', 'timestamp')
     .execute()
 }
 

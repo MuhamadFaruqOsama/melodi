@@ -21,4 +21,7 @@ export const Route = createFileRoute('/_auth/login')({
 
     return result.data
   },
+  staticData: {
+    title: 'Login',
+  },
 })

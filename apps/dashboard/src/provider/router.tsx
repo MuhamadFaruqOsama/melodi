@@ -1,3 +1,4 @@
+import type { Icon } from '@tabler/icons-react'
 import { createRouter, RouterProvider } from '@tanstack/react-router'
 import LoadingScreen from '@wiyora/ui/components/loading-screen'
 import React from 'react'
@@ -32,6 +33,11 @@ declare module '@tanstack/react-router' {
 
   interface HistoryState {
     redirectTo?: string
+  }
+
+  interface StaticDataRouteOption {
+    title: string
+    icon?: Icon
   }
 }
 

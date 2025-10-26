@@ -3,6 +3,9 @@ import { useAuth } from '@/provider/auth'
 
 export const Route = createFileRoute('/dashboard/')({
   component: RouteComponent,
+  staticData: {
+    title: 'Dashboard',
+  },
 })
 
 function RouteComponent() {

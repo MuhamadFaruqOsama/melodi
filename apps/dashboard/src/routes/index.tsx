@@ -4,6 +4,9 @@ import { useAuth } from '@/provider/auth'
 
 export const Route = createFileRoute('/')({
   component: RouteComponent,
+  staticData: {
+    title: 'Home',
+  },
 })
 
 function RouteComponent() {

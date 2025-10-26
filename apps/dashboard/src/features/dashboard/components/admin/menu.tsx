@@ -96,7 +96,7 @@ export const Menu = memo(() => {
         {group.label && (
           <div className="text-sm text-muted-foreground ml-2 mb-1">{group.label}</div>
         )}
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-1">
           {group.menus.map((menu) => {
             if (!menu.hasAccess) {
               return null

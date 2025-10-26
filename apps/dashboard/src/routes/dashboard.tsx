@@ -1,3 +1,4 @@
+import { IconLayoutDashboard } from '@tabler/icons-react'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { Layout } from '@/features/dashboard/layout'
@@ -16,4 +17,8 @@ export const Route = createFileRoute('/dashboard')({
     }
   },
   component: Layout,
+  staticData: {
+    title: 'Dashboard',
+    icon: IconLayoutDashboard,
+  },
 })

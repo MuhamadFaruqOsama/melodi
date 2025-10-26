@@ -1,4 +1,5 @@
 import type { IRouterContext } from '@/types/app'
+import { IconHome } from '@tabler/icons-react'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools'
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
@@ -25,4 +26,8 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
       />
     </>
   ),
+  staticData: {
+    title: 'Home',
+    icon: IconHome,
+  },
 })
