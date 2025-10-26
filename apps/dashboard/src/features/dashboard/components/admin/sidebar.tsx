@@ -31,9 +31,9 @@ export function Sidebar({ className }: SidebarProps) {
       >
         <Link
           to="/dashboard"
-          className="flex items-center gap-2 hover:no-underline"
+          className="flex items-center gap-2 hover:no-underline h-12 p-2 my-2 mx-auto hover:bg-accent"
         >
-          <Logo className="max-h-8" />
+          <Logo className="w-full h-full" />
         </Link>
       </Button>
       <div className="flex-1">

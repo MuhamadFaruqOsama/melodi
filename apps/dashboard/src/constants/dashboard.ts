@@ -34,24 +34,16 @@ export const MENU: MenuGroup[] = [
         icon: IconArticleFilled,
         items: [
           {
-            label: 'Content',
-            link: '/dashboard/content',
+            label: 'Blogs',
+            link: '/dashboard/blog',
           },
           {
-            label: 'Site Pages',
-            link: '/dashboard/content/page',
+            label: 'Pages',
+            link: '/dashboard/page',
           },
           {
-            label: 'Achievements',
-            link: '/dashboard/content/achievement',
-          },
-          {
-            label: 'Extracurricular',
-            link: '/dashboard/content/extracurricular',
-          },
-          {
-            label: 'News',
-            link: '/dashboard/content/news',
+            label: 'Projects',
+            link: '/dashboard/project',
           },
         ],
       },

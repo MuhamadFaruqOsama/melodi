@@ -1,13 +1,17 @@
 import type { MenuHasChild as IMenuHasChild, MenuItem as IMenuItem } from '@/types/dashboard'
 import { IconChevronDown } from '@tabler/icons-react'
-import { Link } from '@tanstack/react-router'
+import { Link, useRouterState } from '@tanstack/react-router'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@wiyora/ui/components/base/collapsible'
 import { cn } from '@wiyora/ui/lib/utils'
 import { useState } from 'react'
 import { MENU } from '@/constants/dashboard'
 import { useAuth } from '@/provider/auth'
+import { getActive, getActiveData } from '@/utils/auth'
 
-const menuStyles = 'w-full text-left p-2 rounded-md transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none'
+const menuStyles = {
+  base: 'w-full text-left p-2 rounded-md transition-colors border border-transparent hover:bg-accent hover:text-accent-foreground focus:outline-none',
+  active: 'bg-accent text-accent-foreground border-primary/10',
+}
 
 interface MenuItemProps {
   label: string
@@ -25,13 +29,15 @@ export function MenuItem({ label, icon: Icon }: MenuItemProps) {
   )
 }
 
-type MenuOnlyProps = MenuItemProps & Pick<IMenuItem, 'link'>
+type MenuOnlyProps = MenuItemProps & Pick<IMenuItem, 'link'> & {
+  isActive?: boolean
+}
 
-export function MenuOnly({ link, ...menuItem }: MenuOnlyProps) {
+export function MenuOnly({ link, isActive = false, ...menuItem }: MenuOnlyProps) {
   return (
     <Link
       to={link}
-      className={menuStyles}
+      className={cn(menuStyles.base, isActive && menuStyles.active)}
     >
       <MenuItem {...menuItem} />
     </Link>
@@ -43,12 +49,13 @@ interface MenuHasChildProps extends IMenuHasChild {
 }
 
 export function MenuHasChild({ initiallyOpened, items, ...menuItem }: MenuHasChildProps) {
+  const router = useRouterState()
   const { hasPermission } = useAuth()
   const [isOpen, setIsOpen] = useState(initiallyOpened || false)
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-      <CollapsibleTrigger className={cn(menuStyles, 'flex items-center justify-between pr-4')}>
+      <CollapsibleTrigger className={cn(menuStyles.base, 'flex items-center justify-between pr-4')}>
         <MenuItem {...menuItem} />
         <IconChevronDown
           className={cn(
@@ -62,6 +69,8 @@ export function MenuHasChild({ initiallyOpened, items, ...menuItem }: MenuHasChi
       <CollapsibleContent>
         <ul className="flex flex-col ml-6">
           {items.map((child) => {
+            const isActive = getActive(child.link, router.location.pathname)
+
             if (!hasPermission(child?.permissions)) {
               return null
             }
@@ -70,7 +79,7 @@ export function MenuHasChild({ initiallyOpened, items, ...menuItem }: MenuHasChi
               <li key={child.label}>
                 <Link
                   to={child.link}
-                  className={cn(menuStyles, 'block text-sm border-l rounded-l-none pl-4')}
+                  className={cn(menuStyles.base, isActive && 'bg-accent text-accent-foreground', 'block text-sm border-l border-l-border rounded-l-none pl-4')}
                 >
                   {child.label}
                 </Link>
@@ -84,6 +93,7 @@ export function MenuHasChild({ initiallyOpened, items, ...menuItem }: MenuHasChi
 }
 
 export function Menu() {
+  const router = useRouterState()
   const { menuPermission } = useAuth()
 
   return MENU.map((group) => {
@@ -98,15 +108,16 @@ export function Menu() {
         )}
         <div className="flex flex-col">
           {group.menus.map((menu) => {
+            const isActive = getActiveData(menu, router.location.pathname)
             if (!menuPermission(menu)) {
               return null
             }
 
             if (menu.items) {
-              return <MenuHasChild key={menu.label} {...menu} />
+              return <MenuHasChild key={menu.label} initiallyOpened={isActive} {...menu} />
             }
 
-            return <MenuOnly key={menu.label} {...menu} link={menu.link} />
+            return <MenuOnly key={menu.label} isActive={isActive} {...menu} link={menu.link} />
           })}
         </div>
       </div>
