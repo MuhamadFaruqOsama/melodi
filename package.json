@@ -1,5 +1,6 @@
 {
   "name": "wiyora",
+  "types": "module",
   "author": {
     "email": "rizal.arfiyan.23@gmail.com",
     "name": "Rizal Arfiyan",
@@ -8,6 +9,7 @@
   "devDependencies": {
     "@commitlint/cli": "^20.0.0",
     "@commitlint/config-conventional": "^20.0.0",
+    "@types/node": "^24.9.2",
     "lefthook": "^1.13.4",
     "turbo": "^2.5.8"
   },
@@ -35,5 +37,8 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "dependencies": {
+    "lucide-react": "^0.552.0"
+  }
 }

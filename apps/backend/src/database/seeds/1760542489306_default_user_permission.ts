@@ -6,14 +6,9 @@ export async function seed(db: Kysely<any>): Promise<void> {
   await db.transaction().execute(async (trx) => {
     const users = [
       {
-        id: 1430559779780038656n,
-        name: 'Muhamad Rizal Arfiyan',
-        email: 'rizal.arfiyan.23@gmail.com',
-      },
-      {
         id: 1430559779784232961n,
-        name: 'Muhammad Iqbal',
-        email: 'muh.iqbalg1@gmail.com',
+        name: 'Muhamad Faruq Osama',
+        email: 'abdolslamet@gmail.com',
       },
     ]
 

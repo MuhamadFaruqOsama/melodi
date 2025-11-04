@@ -22,6 +22,7 @@ class Docs {
   public routes() {
     const username = this.conf.SWAGGER_USER
     const password = this.conf.SWAGGER_PASSWORD
+
     if (username !== '' || password !== '') {
       this.app.use(`${this.basePath}/*`, basicAuth({
         username,

@@ -1,17 +1,17 @@
 services:
   mysql:
-    image: mysql
+    image: mysql:8.0.44-bookworm
     container_name: mysql
     restart: always
     environment:
-      MYSQL_USER: "rizalarfiyan"
-      MYSQL_PASSWORD: "rizalarfiyan"
-      MYSQL_ROOT_PASSWORD: "password"
-      MYSQL_DATABASE: "wiyora"
+      MYSQL_USER: "melodi"
+      MYSQL_PASSWORD: "melodi"
+      MYSQL_ROOT_PASSWORD: "melodi"
+      MYSQL_DATABASE: "melodi"
       MYSQL_ROOT_HOST: "%"
       TZ: Asia/Jakarta
     ports:
-      - "3306:3306"
+      - "3333:3306"
     volumes:
       - ./data/mysql:/var/lib/mysql
     healthcheck:
